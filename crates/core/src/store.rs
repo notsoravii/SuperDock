@@ -7,19 +7,11 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard};
 
 /// Each entry runs once, in order, inside its own transaction. Never edit a released entry, add a new one.
-const MIGRATIONS: &[&str] = &[include_str!("../migrations/001_start.sql")];
+const MIGRATIONS: &[&str] = &[include_str!("../migrations/001_start.sql"), include_str!("../migrations/002_no_assistant.sql")];
 
 pub struct Store {
     db: Mutex<Connection>,
     path: PathBuf,
-}
-
-#[derive(serde::Serialize, Debug, PartialEq)]
-pub struct Message {
-    pub id: i64,
-    pub at: i64,
-    pub role: String,
-    pub text: String,
 }
 
 impl Store {
@@ -181,26 +173,6 @@ impl Store {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
-    /* ---------- Docky conversations ---------- */
-
-    pub fn say(&self, role: &str, text: &str) -> Result<i64> {
-        let db = self.db();
-        db.execute("INSERT INTO messages(at,role,text) VALUES(?1,?2,?3)", params![now_ms(), role, text])?;
-        Ok(db.last_insert_rowid())
-    }
-
-    pub fn messages(&self, limit: u32) -> Result<Vec<Message>> {
-        let db = self.db();
-        let mut q = db.prepare("SELECT id,at,role,text FROM (SELECT * FROM messages ORDER BY id DESC LIMIT ?1) ORDER BY id")?;
-        let rows = q.query_map([limit], |r| Ok(Message { id: r.get(0)?, at: r.get(1)?, role: r.get(2)?, text: r.get(3)? }))?;
-        Ok(rows.collect::<rusqlite::Result<_>>()?)
-    }
-
-    pub fn clear_messages(&self) -> Result<()> {
-        self.db().execute("DELETE FROM messages", [])?;
-        Ok(())
-    }
-
     /* ---------- activity log: approvals, moves, installs ---------- */
 
     pub fn log(&self, kind: &str, data: &Value) -> Result<i64> {
@@ -249,7 +221,6 @@ impl Store {
                 [],
             )?;
         }
-        db.execute("DELETE FROM messages WHERE id NOT IN (SELECT id FROM messages ORDER BY id DESC LIMIT 5000)", [])?;
         db.execute_batch("PRAGMA optimize; PRAGMA wal_checkpoint(TRUNCATE);")?;
         Ok(())
     }
@@ -319,6 +290,27 @@ mod tests {
         s.clean("2026-01-01").unwrap();
         assert_eq!(s.logged("moves", 9).unwrap()[0].0, id);
         assert_eq!(s.logged("mcp", 9999).unwrap().len(), 5000);
+    }
+
+    #[test]
+    fn what_the_assistant_kept_goes_and_the_rest_stays() {
+        let d = tempfile::tempdir().unwrap();
+        let p = d.path().join("a.db");
+        {
+            let c = Connection::open(&p).unwrap();
+            c.execute_batch(MIGRATIONS[0]).unwrap();
+            c.execute_batch(
+                "PRAGMA user_version=1; INSERT INTO messages(at,role,text) VALUES(1,'user','hello');
+                 INSERT INTO settings VALUES('docky.url','\"x\"',1),('host.docky_key','[1]',1),('p.key.docky','\"Ctrl+Alt+D\"',1),('p.note','\"mine\"',1),('host.vault','[2]',1);
+                 INSERT INTO log(at,kind,data) VALUES(1,'docky','1'),(1,'moves','2');",
+            )
+            .unwrap();
+        }
+        let s = Store::open(&p).unwrap();
+        let keys: Vec<_> = s.all().unwrap().into_iter().map(|x| x.0).collect();
+        assert_eq!(keys, ["host.vault", "p.note"]);
+        assert_eq!(s.with(|c| c.query_row("SELECT count(*) FROM messages", [], |r| r.get::<_, i64>(0))).unwrap(), 0);
+        assert!(s.logged("docky", 9).unwrap().is_empty() && s.logged("moves", 9).unwrap().len() == 1);
     }
 
     #[test]

@@ -7,7 +7,6 @@ pub mod capture;
 pub mod clipboard;
 pub mod cutout;
 pub mod drives;
-pub mod http;
 pub mod input;
 pub mod lockbox;
 pub mod media;

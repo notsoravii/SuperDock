@@ -1,7 +1,7 @@
 //! Everything the page can ask Windows for. One place, so it is easy to see what the page can do.
 
 use crate::host::*;
-use crate::{agents, docky, share, shell, tools, upkeep, watch};
+use crate::{agents, share, shell, tools, upkeep, watch};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering::*;
@@ -560,11 +560,10 @@ pub fn run(name: &str, a: &Args) -> R {
         "watch" => watch::folders(&a.get::<Vec<String>>("folders")?),
         "terminal" => upkeep::terminal(a),
 
-        /* ---------- agents and the assistant ---------- */
+        /* ---------- agents ---------- */
         n if n.starts_with("pass_") => crate::vault::run(n, a),
         n if n.starts_with("recent_") => watch::recent(n, a),
         n if n.starts_with("agent_") => agents::run(n, a),
-        n if n.starts_with("docky_") => docky::run(n, a),
         n if n.starts_with("mcp_") => crate::mcp::run(n, a),
         n => tools::run(n, a),
     }

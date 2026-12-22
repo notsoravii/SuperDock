@@ -11,7 +11,7 @@ const FITS={
   pdf:['split','pdfmin','rotate','protect','sign','pdftext','copyname','zip','tray'],
   video:['vedit','trim','fit','gif','audio','mute','zip','tray'], audio:['aedit','transcribe','zip','tray'],
   doc:['docs','topdf','copyname','zip','tray'], archive:['unzip','copyname','tray'], other:['open','zip','copyname','tray'],
-  text:['clips','notes','copy','docky'], link:['openlink','clips','notes','copy'], color:['clips','copy']
+  text:['clips','notes','copy'], link:['openlink','clips','notes','copy'], color:['clips','copy']
 };
 const fits=(kind,n)=>n>1?[...(kind==='pdf'?['merge']:kind==='image'?['topdf','convert','shrink']:kind==='video'?['join']:[]),'zip','stack','tray']:FITS[kind];
 
@@ -42,8 +42,7 @@ const ACT={
   clips:['Save to Clips','clipboard-text',()=>addClip({type:S.drop.kind,text:S.drop.text})],
   notes:['Add to Notes','note-pencil',()=>FA.noteText(S.drop.text)],
   copy:['Copy','copy',()=>FA.copyT(S.drop.text)],
-  openlink:['Open link','share',()=>ask('open_link',{url:S.drop.text},'Opened')],
-  docky:['Ask Docky','robot',()=>openF('docky',{dtab:'Chat'},{ctx:S.drop.text})]
+  openlink:['Open link','share',()=>ask('open_link',{url:S.drop.text},'Opened')]
 };
 // every tool that makes a file ends here: the file goes to the Tray and the tool shows what can be done with it
 function made(got,msg){

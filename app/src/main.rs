@@ -3,7 +3,6 @@
 
 mod agents;
 mod api;
-mod docky;
 mod host;
 mod mcp;
 mod share;

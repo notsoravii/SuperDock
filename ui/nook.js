@@ -19,7 +19,8 @@ Object.assign(WID,{
   Widgets:()=>`<div class="nkt">${nkTiles().filter(k=>TILES[k]).map(k=>liveTile(k)).join('')||'<p>Choose widgets with Edit.</p>'}</div>`
 });
 const NKNAME={Tiles:'Switches',Stats:'PC stats',Cities:'World clock'}, NKORDER=['Music','Calendar','Widgets','Apps','Tasks','Notes','Clips','Timers','Clock','Cities','Stats','Tiles','Devices'], nkName=n=>NKNAME[n]||n;
-const nkApps=()=>P.nka??=pins().slice(0,6), nkTiles=()=>P.nkt??=['flip','vol'];
+// an app that an update took away must not keep one of the six places
+const nkApps=()=>P.nka=(P.nka??pins().slice(0,6)).filter(appOf), nkTiles=()=>P.nkt??=['flip','vol'];
 // arrangements made before this page existed kept a name for the left and the right side
 const nkSecs=()=>{const ok=(Array.isArray(P.nk)?P.nk:[]).filter(x=>WID[x?.[0]]&&NKW[x[1]]).slice(0,4);return P.nk=ok.length?ok:[[WID[P.w0]?P.w0:'Music','Medium'],[WID[P.w1]?P.w1:'Calendar','Large']]};
 const NKSETS={Everyday:[['Music','Medium'],['Calendar','Large']],Music:[['Music','Large'],['Widgets','Medium']],Work:[['Calendar','Large'],['Tasks','Medium'],['Clips','Medium']],Focus:[['Timers','Medium'],['Tasks','Medium'],['Notes','Medium']],'This PC':[['Stats','Large'],['Tiles','Medium'],['Devices','Medium']],Simple:[['Clock','Medium'],['Music','Medium']]};
