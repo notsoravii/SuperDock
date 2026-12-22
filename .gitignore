@@ -1,0 +1,12 @@
+/target
+/release
+/app/gen
+
+# A saved copy of another product's website. Only our own page in superdock/ belongs in this repository.
+/Web Page/webpage/*
+!/Web Page/webpage/superdock/
+/Web Page/webpage/superdock/download/
+
+*.log
+.env
+.env.*

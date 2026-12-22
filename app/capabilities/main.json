@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Both windows may receive messages. Everything else goes through the checked call command, which only the main window may use.",
+  "windows": ["main", "effects"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SuperDock",
+  "mainBinaryName": "SuperDock",
+  "identifier": "app.superdock.desktop",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://sd.localhost; media-src 'self' data: blob: http://sd.localhost; connect-src 'self' blob: ipc: http://ipc.localhost http://sd.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "SuperDock",
+    "copyright": "SuperDock",
+    "category": "Utility",
+    "shortDescription": "A desktop island with everyday tools that work offline",
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "resources": ["THIRD_PARTY_NOTICES.txt", "models/cutout.onnx"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser", "installerIcon": "icons/icon.ico", "installerHooks": "installer/hooks.nsh" }
+    }
+  }
+}

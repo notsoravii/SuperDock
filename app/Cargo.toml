@@ -1,0 +1,29 @@
+[package]
+name = "superdock"
+description = "SuperDock desktop application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+superdock-core = { path = "../crates/core" }
+superdock-windows = { path = "../crates/windows" }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_System_Com"] }
+windows-core = "0.62"
+rmcp = { version = "3.16", default-features = false, features = ["server", "transport-streamable-http-server"] }
+schemars = "1"
+tokio = { version = "1", features = ["net", "io-util", "time", "rt", "sync", "macros"] }
+tokio-util = "0.7"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"

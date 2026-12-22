@@ -1,0 +1,34 @@
+[package]
+name = "superdock-core"
+description = "SuperDock application logic: storage, tools and package handling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+rusqlite = { version = "0.44", features = ["bundled", "backup"] }
+sha2 = "0.10"
+ed25519-dalek = "3"
+base64 = "0.22"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "bmp", "webp", "tiff", "ico"] }
+webp = { version = "0.3", default-features = false }
+lopdf = { version = "0.48", default-features = false, features = ["rayon"] }
+rqrr = { version = "0.11", default-features = false }
+qrcode = { version = "0.14", default-features = false }
+quick-xml = "0.42"
+regex = "1"
+getrandom = "0.3"
+toml = "1"
+
+[dev-dependencies]
+tempfile = "3"
+criterion = { version = "0.7", default-features = false }
+
+[[bench]]
+name = "engines"
+harness = false
