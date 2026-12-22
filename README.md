@@ -23,3 +23,13 @@ A desktop island for Windows 11: a notch, a floating panel or a circle that hold
 | Connect an AI tool | [docs/MCP.md](docs/MCP.md) |
 
 `prototype/` is the original design study and is not part of the app.
+
+## Licence
+
+Copyright 2026 SuperDock. Licensed under the [Apache License 2.0](LICENSE).
+
+Parts made by others keep their own licences:
+
+- The libraries, icons and background removal model in the app: [THIRD_PARTY_NOTICES.txt](app/THIRD_PARTY_NOTICES.txt) and [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md)
+- The earbuds icon: Craftwork Commercial License
+- The music, sounds and type in the film: [brand/launch-video/CREDITS.md](brand/launch-video/CREDITS.md)

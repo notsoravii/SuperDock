@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- SuperDock is now licensed under the Apache License 2.0
+
 ## 1.2.0
 
 ### Removed
