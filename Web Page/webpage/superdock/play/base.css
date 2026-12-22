@@ -152,7 +152,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-input,textarea,pre,.msg,.chat{user-select:text}
+input,textarea,pre{user-select:text}
 /* the picture of the desktop behind the panel, which the glass then bends and blurs */
 #backdrop{position:fixed;z-index:1;pointer-events:none;border-radius:0 0 calc(var(--r)*var(--rk)) calc(var(--r)*var(--rk));background-repeat:no-repeat;background-attachment:fixed;transition:left calc(.42s*var(--pace,1)) var(--ease),width calc(.42s*var(--pace,1)) var(--ease),height calc(.42s*var(--pace,1)) var(--ease),border-radius calc(.42s*var(--pace,1)) var(--ease)}
 #backdrop.floating{border-radius:calc(var(--r)*var(--rk))}#backdrop.tuck{opacity:0}
@@ -170,7 +170,6 @@ input,textarea,pre,.msg,.chat{user-select:text}
 .qr{background:#fff;border-radius:calc(12px*var(--rk));padding:10px;align-self:start}.qr svg{width:100%;height:auto;max-height:190px}
 .hello{display:flex;align-items:center;gap:18px;padding:14px;border-radius:calc(18px*var(--rk));background:var(--s1)}.hello .mark{width:72px;height:72px}.hello>div{display:flex;flex-direction:column;gap:8px}
 .fld{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;font-weight:500}
-.chat{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--s3) transparent}.msg{max-width:85%;align-self:flex-start;padding:8px 13px;border-radius:calc(16px*var(--rk));background:var(--s1);overflow-wrap:anywhere}.msg.me{align-self:flex-end;background:var(--s3)}.fx .msg p{color:var(--text);white-space:pre-wrap}.msg .skel{width:140px}
 .mixr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .peeks{flex-wrap:wrap}.pk{position:relative}.pk button:first-child{display:flex;flex-direction:column;gap:7px}.pk img,.peeks i{width:134px;height:76px;object-fit:cover;object-position:top;border-radius:calc(8px*var(--rk));margin:0}.pk span{display:block;width:134px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk .ic{position:absolute;top:4px;right:4px;width:28px;height:28px;padding:0;background:var(--s3);display:none}.pk:hover .ic,.pk .ic:focus-visible,.pk button:focus-visible+.ic{display:grid;place-items:center}
 select.field{color:var(--text);border:0;font:inherit}select.field option{background:var(--solid)}

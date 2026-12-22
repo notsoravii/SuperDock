@@ -104,7 +104,7 @@ const SIZE={nook:[720,190],tray:[780,204],clips:[780,222],focus:[660,152],settin
 const SHORT=/^(launch|calc|dim|mag|awake|lock|pet|sounds|widgets|idle|player|ftray)$/; // panels that never need more than 300 px
 // fit the panel to its content, at its final width because the notch may still be opening
 function fitFeat(){const x=$('.fx');if(!x)return;x.style.flex='none';x.style.width='min(var(--w) - 28px,100vw - 68px)';
-  const max=SHORT.test(S.feat)?300:Math.min(/^(themes|docky)$/.test(S.feat)?520:460,Math.max(300,innerHeight-90));
+  const max=SHORT.test(S.feat)?300:Math.min(S.feat==='themes'?520:460,Math.max(300,innerHeight-90));
   notch.style.setProperty('--h',Math.min(max,Math.max(150,x.offsetHeight+66+($('[data-jobs]')?.offsetHeight||0)))+'px');x.style.flex=x.style.width='';seat()}
 // the island's own place, kept inside the screen. It opens upwards when it sits low
 function seat(){
@@ -186,7 +186,7 @@ body.addEventListener('wheel',e=>{const s=e.target.closest('.strip');if(s)s.scro
 /* ---------- open and close ---------- */
 let timer,drag=null;
 const typingHere=()=>document.hasFocus()&&body.querySelector('input:not([type=checkbox],[type=range]):focus,textarea:focus,select:focus');
-const held=()=>N.look||N.ned||P.hold||P.bind||N.choosing||N.asks?.length||agWaiting();
+const held=()=>N.look||N.ned||P.hold||P.bind||N.choosing||agWaiting();
 notch.addEventListener('pointerenter',()=>{clearTimeout(timer);if(notch.classList.contains('tuck'))shape();if(S.view==='closed'&&S.set.hover&&!N.moving)timer=setTimeout(()=>{if(!N.moving)go('nook')},st('openMs',120))});
 notch.addEventListener('pointerleave',()=>{clearTimeout(timer);if(notch.classList.contains('tuck'))shapeSoon();timer=setTimeout(()=>{if(S.view!=='closed'&&!drag&&!held()&&!typingHere())go('closed')},Date.now()-(N.far||0)<1000?4000:st('shutMs',450))}); // 4 seconds to follow a panel that shrank away from the pointer
 addEventListener('pointerdown',e=>{if(e.target.closest?.('input:not([type=checkbox],[type=range]),textarea,select'))call('active').catch(()=>{});if(S.view!=='closed'&&!e.target.closest('#notch'))go('closed')});

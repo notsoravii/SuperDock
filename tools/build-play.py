@@ -13,7 +13,7 @@ for old in PLAY.iterdir():  # what a build before this one copied
     if old.name not in OURS:
         shutil.rmtree(old) if old.is_dir() else old.unlink()
 for f in UI.iterdir():
-    if f.name.startswith('effects.') or f.name == 'index.html':
+    if f.name.startswith('effects.') or f.name in ('index.html', 'logo.png'):
         continue
     shutil.copytree(f, PLAY / f.name) if f.is_dir() else shutil.copy2(f, PLAY / f.name)
 
@@ -25,6 +25,10 @@ page = page.replace('<title>SuperDock</title>', '<title>Try SuperDock on a pract
 (PLAY / 'index.html').write_text(page, 'utf8', newline='\n')
 
 b64 = lambda b: base64.b64encode(b).decode()
+# inside the script, because a picture from a file of its own may not be drawn into a screenshot when the page is opened from disk
+brand = (UI / 'brand.js').read_text('utf8')
+assert brand.count('src="logo.png"') == 1
+(PLAY / 'brand.js').write_text(brand.replace('src="logo.png"', 'src="data:image/png;base64,' + b64((UI / 'logo.png').read_bytes()) + '"'), 'utf8', newline='\n')
 pics, big = {}, {}
 for name, file in {'Morning ridge': 'day-dawn', 'Golden hour': 'day-gold', 'Sunset': 'day-sunset', 'Dusk': 'day-dusk', 'Night': 'day-night', 'Blue hour': 'day-blue'}.items():
     im = Image.open(SITE / f'shots/{file}.webp').convert('RGB')

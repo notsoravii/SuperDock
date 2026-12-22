@@ -251,8 +251,8 @@ KEYS.next=['Copy next clip','Ctrl+Alt+V'];
 const goRing=(icon,label,run)=>({icon,label,run});
 const ringDo={Link:v=>call('open_link',{url:v}),Folder:v=>call('open',{path:v}),App:v=>call('open',{path:v}),Keys:async v=>{await call('back');await new Promise(r=>setTimeout(r,120));await call('press',{keys:v})},Command:async v=>{FA.feat('term');runTerm(v)}};
 const ownRing=()=>L('ring').slice(0,6).map(x=>goRing(RK[x.k],x.t,()=>Promise.resolve(ringDo[x.k](x.v)).catch(e=>note(RK[x.k],why(e)))));
-const textRing=t=>[goRing('copy','Copy',()=>FA.copyT(t)),goRing('clipboard-text','Save to Clips',()=>addClip({type:textKind(t),text:t})),goRing('note-pencil','Add to Notes',()=>FA.noteText(t)),goRing('text-aa','Change text',()=>{P.box=t;FA.feat('text')}),goRing('speaker-high','Read aloud',()=>readAloud(t)),goRing('translate','Translate',()=>{P.trtext=t;FA.feat('translate')}),goRing('kanban','Project queue',()=>{cue().items.push({t,f:cue().at});FA.feat('cue')})];
-const fileRing=()=>dropFits().map(k=>goRing(ACT[k][1],ACT[k][0],()=>ACT[k][2]()));
+const textRing=t=>[goRing('copy','Copy',()=>FA.copyT(t)),goRing('clipboard-text','Save to Clips',()=>addClip({type:textKind(t),text:t})),goRing('note-pencil','Add to Notes',()=>FA.noteText(t)),goRing('text-aa','Change text',()=>{P.box=t;FA.feat('text')}),goRing('speaker-high','Read aloud',()=>readAloud(t)),goRing('kanban','Project queue',()=>{cue().items.push({t,f:cue().at});FA.feat('cue')})];
+const fileRing=()=>dropFits().map(k=>goRing(ACT[k][1],ACT[k][0],()=>FA.do(k)));
 let ringItems=[];
 function openRing(x,y,items){
   const r=$('#ring'),drop=!!items?.drop;ringItems=drop?items.drop.map(k=>({...goRing(ACT[k][1],ACT[k][0]),key:k})):items||[...ringTools().map(id=>goRing(RING.find(r=>r[0]===id)?.[1]||app(id).icon,app(id).name,()=>/^(shot|ocr|color|ruler)$/.test(id)?FA[id]():FA.feat(id))),...ownRing()];

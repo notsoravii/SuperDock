@@ -49,7 +49,6 @@ F.push(...[
 ['vault','Licence keys','key','Work','','Software keys in one place, encrypted for your Windows account.',()=>vaultBody()],
 ['meet','Meeting controls','video-camera','Work','','Mute yourself in every call at once, and see what is listening.',()=>meetBody()],
 ['notif','Notifications','bell','Work','','Recent notifications from every app, with codes ready to copy.',()=>notifBody()],
-['translate','Translate','translate','Work','','Translates with the model you connected to Docky. A model on this PC keeps it offline.',()=>translateBody()],
 ['text','Text tools','text-aa','Work','','Paste text, then choose a change.',()=>tool('box',TXT,'Paste text here')],
 ['dev','Developer tools','code','Work','','Everyday conversions, done on this PC.',()=>tool('dbox',DEV,'Paste JSON, a token or text')],
 ['agents','Coding agents','robot','Work','','See what your coding agents are doing, and approve or answer them here.',()=>agBody()],

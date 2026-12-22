@@ -5,9 +5,9 @@
 const STOP=new Set('a an the to for of my me i is it in on with and or do does can how where what which want make turn set get open change use show please mode'.split(' '));
 const SAME=['dark light theme look appearance style','colour color accent','sound audio volume loud quiet mute speaker','music song track player playing media','shortcut hotkey keybind keyboard keys combination',
   'sleep awake caffeine standby','notification alert popup banner message','battery power charge charging','screenshot capture snip grab','ocr read words extract scan','speech voice dictate dictation transcribe talk microphone mic',
-  'uninstall remove delete clean','timer countdown alarm stopwatch','calendar event meeting agenda reminder','password licence license key vault serial','terminal shell command console prompt','assistant chat model ai agent',
+  'uninstall remove delete clean','timer countdown alarm stopwatch','calendar event meeting agenda reminder','password licence license key vault serial','terminal shell command console prompt','coding ai agent',
   'space storage disk size folder full big','process task manager running memory ram','unlock locked busy use','checksum hash verify sha','ruler measure pixel','compare diff difference','usage tokens limit agent','control center panel quick settings toggles','passwords manager login logins pin accounts','wifi wireless network internet vpn','monitor display screen brightness','startup autostart boot begin','backup restore recover export','picture image photo','movie clip video film','compress shrink smaller reduce resize','convert change format export',
-  'split tile snap arrange window layout','magnify zoom enlarge loupe','bookmark link favourite favorite url','todo task list checklist','note memo scratchpad','translate language','share send transfer','emoji smiley symbol'].map(l=>l.split(' '));
+  'split tile snap arrange window layout','magnify zoom enlarge loupe','bookmark link favourite favorite url','todo task list checklist','note memo scratchpad','share send transfer','emoji smiley symbol'].map(l=>l.split(' '));
 const wordsOf=t=>t.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
 // one letter added, missing, wrong or swapped with its neighbour
 function near(a,b){if(a===b)return true;const n=a.length,m=b.length;if(Math.abs(n-m)>1)return false;let i=0;while(i<n&&i<m&&a[i]===b[i])i++;
@@ -110,11 +110,11 @@ const tidyName=t=>t.replace(/\s+/g,' ').replace(/^[\s,.:-]+|[\s,:-]+$/g,'')||'Ev
 /* ---------- selected text ---------- */
 const PICKT=['Copy','UPPERCASE','lowercase','Sentence case','Title Case','Trim spaces','Remove link tracking'];
 const pickTextBody=()=>N.sel==null?`<p>Select text in any app and press ${combo('select')?`<b>${esc(combo('select'))}</b>`:'the shortcut'}. It opens here, ready to change.</p>`+wrap(combo('select')?'':main('keyUse','select','Use '+KEYS.select[2]),chip('selGet','','Read my selection now'))
-  :`<textarea class="field note" data-sel-text aria-label="Selected text">${esc(N.sel)}</textarea>`+wrap(main('selPut','','Replace in my app'),chip('selTo','copy','Copy'),chip('selTo','translate','Translate'),chip('selTo','docky','Ask Docky'),chip('selTo','note','Add to Notes'),chip('selTo','task','Make a task'),chip('selTo','clip','Keep in Clips'),/^\s*https?:\/\/\S+\s*$/.test(N.sel)?chip('openUrl',N.sel.trim(),'Open link'):'')+wrap(...PICKT.slice(1).map(k=>chip('selTool',k,k)));
-F.push({id:'select',name:'Selected text',icon:'cursor',cat:'Tools',tag:'',desc:'Change, translate or save the text you selected in any app.',body:pickTextBody});
+  :`<textarea class="field note" data-sel-text aria-label="Selected text">${esc(N.sel)}</textarea>`+wrap(main('selPut','','Replace in my app'),chip('selTo','copy','Copy'),chip('selTo','note','Add to Notes'),chip('selTo','task','Make a task'),chip('selTo','clip','Keep in Clips'),/^\s*https?:\/\/\S+\s*$/.test(N.sel)?chip('openUrl',N.sel.trim(),'Open link'):'')+wrap(...PICKT.slice(1).map(k=>chip('selTool',k,k)));
+F.push({id:'select',name:'Selected text',icon:'cursor',cat:'Tools',tag:'',desc:'Change or save the text you selected in any app.',body:pickTextBody});
 
 /* ---------- more shortcuts, each with a combination that is ready to use ---------- */
-for(const [k,n,c] of [['select','Selected text','X'],['plain','Paste without formatting','P'],['ocr','Text capture','T'],['color','Colour picker','C'],['record','Start or stop recording','R'],['mic','Microphone on or off','M'],['notes','Notes','N'],['tasks','Tasks','J'],['docky','Docky','D'],['board','Widgets','W'],['ftray','Floating tray','Y'],['snap','Window snapping','S']])KEYS[k]=[n,'','Ctrl+Alt+'+c];
+for(const [k,n,c] of [['select','Selected text','X'],['plain','Paste without formatting','P'],['ocr','Text capture','T'],['color','Colour picker','C'],['record','Start or stop recording','R'],['mic','Microphone on or off','M'],['notes','Notes','N'],['tasks','Tasks','J'],['board','Widgets','W'],['ftray','Floating tray','Y'],['snap','Window snapping','S']])KEYS[k]=[n,'','Ctrl+Alt+'+c];
 const RUN={select:()=>FA.selGet(),ocr:()=>FA.ocr(),color:()=>FA.color(),record:()=>FA.record(),ftray:()=>FA.ftray(),
   plain(){const x=S.clips.find(x=>x.text!=null);if(!x)return note('clipboard-text','Copy some text first');call('expand',{erase:0,text:x.text}).catch(e=>note('clipboard-text',why(e)))},
   async mic(){try{const v=await call('volume',{mic:true}),on=!v.muted;await call('mute',{mic:true,on});N.mic={...v,muted:on};note('microphone',on?'Microphone is off':'Microphone is on',null,2500)}catch(e){note('microphone',why(e))}}};
@@ -147,7 +147,7 @@ Object.assign(FA,{
   async selGet(){try{N.sel=await call('selection');FA.feat('select');call('active').catch(()=>{})}catch(e){note('cursor',why(e))}},
   selTool:k=>{N.sel=TXT[k](N.sel);render()},
   async selPut(){const t=N.sel;try{go('closed');await call('back').catch(()=>{});await new Promise(ok=>setTimeout(ok,120));await call('expand',{erase:0,text:t})}catch(e){note('cursor',why(e))}},
-  selTo(k){const t=N.sel;({copy:()=>FA.copyT(t),note:()=>FA.noteText(t),clip:()=>{FA.clipText(t);status('Kept in Clips')},task:()=>{L('tasks').push({t:t.trim().replace(/\s+/g,' ').slice(0,200),d:false});keepSoon();status('Added to Tasks')},translate:()=>{P.trtext=t;N.tr='';FA.feat('translate')},docky:()=>{N.ctx=t;FA.feat('docky');status('Docky will see this text with your next message')}})[k]()},
+  selTo(k){const t=N.sel;({copy:()=>FA.copyT(t),note:()=>FA.noteText(t),clip:()=>{FA.clipText(t);status('Kept in Clips')},task:()=>{L('tasks').push({t:t.trim().replace(/\s+/g,' ').slice(0,200),d:false});keepSoon();status('Added to Tasks')}})[k]()},
   keyUse:k=>{P['key.'+k]=KEYS[k][2];P.clash='';syncKeys();render()}, keyAll(){for(const k of freeKeys())P['key.'+k]=KEYS[k][2];syncKeys();render()},
   async layGo(n){const l=layouts()[n],r=await ask('set_layout',{windows:l.w});if(r)status(r.n===r.of?'Your windows are back in place':`${r.n} of ${r.of} windows found and placed`)}, layDel:nth(layouts,(x,n)=>x.splice(n,1)),
   hoverSet(){S.set.hover=!S.set.hover;render()}

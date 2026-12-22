@@ -94,7 +94,7 @@ const syncKeys=()=>call('shortcuts',{list:Object.keys(KEYS).filter(combo).map(k=
 const HUE={Capture:350,Files:212,Media:322,Work:264,System:228,Tools:190,Extras:24};
 const plate=f=>`<em class="plate" style="--hue:${HUE[f.cat]??212}">${i(f.icon)}</em>`;
 const CATS=['Capture','Files','Media','Work','System','Tools','Extras'];
-const pins=()=>P.pins??=['shot','record','color','ocr','convert','pdf','notes','tasks','calc','launch','awake','docky'];
+const pins=()=>P.pins??=['shot','record','color','ocr','convert','pdf','notes','tasks','calc','launch','awake'];
 const appRow=f=>`<button class="app" data-act="feat" data-id="${f.id}">${plate(f)}<span>${f.name}</span></button>`;
 
 /* ---------- pieces refreshed without a full redraw ---------- */

@@ -77,7 +77,7 @@ kbd{font:600 12px "Segoe UI",system-ui,sans-serif;padding:1px 6px;border-radius:
 .bar .run::after{content:"";position:absolute;bottom:2px;width:8px;height:3px;border-radius:2px;background:var(--mute)}.bar .run.front::after{width:18px;background:var(--accent)}
 .bar .front{background:var(--hover)}
 .bar .clock{line-height:1.25;text-align:right;flex-direction:column;align-items:flex-end;gap:0}
-.logo svg{width:22px;height:22px}
+.logo svg,.logo .mark{width:22px;height:22px}
 .menu{position:absolute;background:var(--win);border-radius:12px;box-shadow:0 0 0 1px var(--rule),0 16px 40px rgb(12 22 44/.34);padding:8px;display:flex;flex-direction:column;gap:2px}
 .menu>button,.menu>a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:7px;text-align:left;text-decoration:none;color:inherit}
 .menu>button svg,.menu>a svg{font-size:18px}
