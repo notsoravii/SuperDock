@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SuperDock launch</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <script src="assets/kit.js"></script>
+    <style>
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f1f1f2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="66.5" data-width="1920" data-height="1080">
+      <div id="open" data-composition-id="open" data-composition-src="compositions/open.html" data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="desk" data-composition-id="desk" data-composition-src="compositions/desk.html" data-start="4" data-duration="36.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="clips" data-composition-id="clips" data-composition-src="compositions/clips.html" data-start="40.5" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="tools" data-composition-id="tools" data-composition-src="compositions/tools.html" data-start="46.5" data-duration="5.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="capture" data-composition-id="capture" data-composition-src="compositions/capture.html" data-start="52" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="58" data-duration="8.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="music" src="assets/sfx/music.wav" data-start="0" data-duration="66.5" data-track-index="8" data-volume="1"></audio>
+      <audio id="effects" src="assets/sfx/effects.wav" data-start="0" data-duration="66.5" data-track-index="9" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

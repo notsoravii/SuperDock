@@ -1,0 +1,138 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden}
+.pill{position:absolute;opacity:0}
+#d-part{position:absolute;left:0;top:0;width:430px;height:207px;border-radius:26px;opacity:0;z-index:40;box-shadow:0 0 0 3px #fff,0 30px 60px rgb(0 0 0/.5)}
+.file{position:absolute;left:0;top:0;width:248px;height:140px;border-radius:14px;opacity:0;z-index:40;box-shadow:0 0 0 4px #fff,0 26px 50px rgb(0 0 0/.35)}
+#d-tray{position:absolute;left:1090px;top:560px;width:529px;height:225px;z-index:30;opacity:0}#d-tray img{position:absolute;left:0;top:0}
+.look{position:absolute;inset:0;width:1920px;height:1080px;opacity:0}
+.eq{position:absolute;left:50%;top:0;width:60px;height:46px;margin-left:108px;background:#000;opacity:0}.eq i{position:absolute;bottom:14px;width:4.6px;height:25px;border-radius:3px;background:#30d158;transform-origin:50% 50%}
+  </style>
+  <div id="root" data-composition-id="desk" data-width="1920" data-height="1080">
+  <div id="d-world" class="full"><div class="sky"></div>
+  <svg id="d-st1" class="star" style="left:262px;top:148px;width:26px;height:26px;opacity:0.55" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="d-st2" class="star" style="left:1700px;top:250px;width:30px;height:30px;opacity:0.7" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="d-st3" class="star" style="left:1530px;top:424px;width:16px;height:16px;opacity:0.45" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="d-st4" class="star" style="left:806px;top:206px;width:15px;height:15px;opacity:0.4" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="d-st5" class="star" style="left:46px;top:642px;width:18px;height:18px;opacity:0.4" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg>
+  <img id="d-cb" class="cloud" style="top:470px" src="assets/cloud-back.png" alt="">
+  <img id="d-cm" class="cloud" style="top:520px" src="assets/cloud-mid.png" alt="">
+  <div id="d-cre" class="cre" data-layout-allow-overflow style="top:560px"><img src="assets/creature.png" alt=""><img id="d-shut" style="opacity:0" src="assets/creature-shut.png" alt=""></div>
+  <img id="d-cf" class="cloud" style="top:580px" src="assets/cloud-front.png" alt=""></div>
+  <div id="d-looks" class="full"><img id="d-l0" class="look" src="assets/ui/look-minimal.jpg" alt=""><img id="d-l1" class="look" src="assets/ui/look-acrylic.jpg" alt=""><img id="d-l2" class="look" src="assets/ui/look-frost.jpg" alt=""><img id="d-l3" class="look" src="assets/ui/look-glass.jpg" alt=""><img id="d-l4" class="look" src="assets/ui/look-liquid.jpg" alt=""><img id="d-l5" class="look" src="assets/ui/look-soft.jpg" alt=""></div>
+  <h2 id="d-t1" class="t lite mid clip" data-start="0.9" data-duration="6.8" style="top:628px"><span>Make</span> <span>it</span> <span>yours.</span></h2>
+  <p id="d-s1" class="s lite mid clip" data-start="0.9" data-duration="6.8" style="top:720px"><span>Pick</span> <span>what</span> <span>it</span> <span>shows,</span> <span>then</span> <span>drag</span> <span>it</span> <span>where</span> <span>you</span> <span>want.</span></p>
+  <h2 id="d-t2" class="t lite clip" data-start="7.9" data-duration="5" style="left:110px;top:300px;width:600px"><span>Drop</span> <span>it</span><br><span>up</span> <span>here.</span></h2>
+  <p id="d-s2" class="s lite clip" data-start="7.9" data-duration="5" style="left:112px;top:512px"><span>Convert</span> <span>it,</span> <span>shrink</span> <span>it,</span> <span>zip</span> <span>it,</span><br><span>or</span> <span>turn</span> <span>it</span> <span>into</span> <span>a</span> <span>PDF.</span></p>
+  <h2 id="d-t3" class="t lite clip" data-start="12.9" data-duration="3.6" style="left:110px;top:300px"><span>Or</span> <span>shake</span> <span>it.</span></h2>
+  <p id="d-s3" class="s lite clip" data-start="12.9" data-duration="3.6" style="left:112px;top:412px"><span>The</span> <span>Tray</span> <span>comes</span> <span>to</span> <span>your</span> <span>pointer.</span></p>
+  <h2 id="d-t4" class="t lite clip" data-start="16.5" data-duration="5.4" style="left:110px;top:452px;font-size:104px;line-height:116px"><span>Live,</span> <span>at</span> <span>a</span> <span>glance.</span></h2>
+  <p id="d-s4" class="s lite clip" data-start="16.5" data-duration="5.4" style="left:114px;top:584px"><span>Volume,</span> <span>brightness</span> <span>and</span> <span>your</span> <span>earbuds,</span><br><span>right</span> <span>at</span> <span>the</span> <span>top.</span></p>
+  <h2 id="d-t5" class="t lite clip" data-start="21.9" data-duration="5" style="left:110px;top:270px"><span>Answer</span> <span>your</span><br><span>coding</span> <span>agent.</span></h2>
+  <p id="d-s5" class="s lite clip" data-start="21.9" data-duration="5" style="left:112px;top:482px"><span>It</span> <span>asks.</span> <span>You</span> <span>click</span> <span>Allow.</span><br><span>Your</span> <span>work</span> <span>stays</span> <span>in</span> <span>front.</span></p>
+  <h2 id="d-t6" class="t lite mid clip" data-start="26.9" data-duration="5.1" style="top:446px;font-size:120px;line-height:132px"><span>Six</span> <span>looks.</span></h2>
+  <p id="d-n0" class="s lite mid" style="top:592px;font-size:40px;line-height:52px;opacity:0">Ultra Minimalism</p><p id="d-n1" class="s lite mid" style="top:592px;font-size:40px;line-height:52px;opacity:0">Acrylic</p><p id="d-n2" class="s lite mid" style="top:592px;font-size:40px;line-height:52px;opacity:0">Frosted Glass</p><p id="d-n3" class="s lite mid" style="top:592px;font-size:40px;line-height:52px;opacity:0">Glassmorphism</p><p id="d-n4" class="s lite mid" style="top:592px;font-size:40px;line-height:52px;opacity:0">Liquid Glass</p><p id="d-n5" class="s lite mid" style="top:592px;font-size:40px;line-height:52px;opacity:0">Soft Depth</p>
+  <h2 id="d-t7" class="t lite mid clip" data-start="32.2" data-duration="4.3" style="top:716px;font-size:96px;line-height:108px"><span>If</span> <span>it's</span> <span>happening,</span> <span>it's</span> <span>up</span> <span>here.</span></h2>
+  <img id="d-p-timer" class="pill" style="left:118px;top:176px;width:544px;height:54px" src="assets/ui/p-timer.png" alt=""><img id="d-p-trip" class="pill" style="left:688px;top:176px;width:544px;height:54px" src="assets/ui/p-trip.png" alt=""><img id="d-p-event" class="pill" style="left:1258px;top:176px;width:544px;height:54px" src="assets/ui/p-event.png" alt=""><img id="d-p-buds" class="pill" style="left:105px;top:254px;width:570px;height:102px" src="assets/ui/p-buds.png" alt=""><img id="d-p-focus" class="pill" style="left:701px;top:278px;width:544px;height:54px" src="assets/ui/p-focus.png" alt=""><img id="d-p-charge" class="pill" style="left:1271px;top:278px;width:544px;height:54px" src="assets/ui/p-charge.png" alt=""><img id="d-p-low" class="pill" style="left:118px;top:380px;width:544px;height:54px" src="assets/ui/p-low.png" alt=""><img id="d-p-rec" class="pill" style="left:688px;top:380px;width:544px;height:54px" src="assets/ui/p-rec.png" alt=""><img id="d-p-usb" class="pill" style="left:1258px;top:380px;width:544px;height:54px" src="assets/ui/p-usb.png" alt=""><img id="d-p-quiet" class="pill" style="left:118px;top:458px;width:544px;height:54px" src="assets/ui/p-quiet.png" alt=""><img id="d-p-vol" class="pill" style="left:688px;top:458px;width:544px;height:54px" src="assets/ui/p-vol.png" alt=""><img id="d-p-done" class="pill" style="left:1258px;top:458px;width:544px;height:54px" src="assets/ui/p-done.png" alt=""><img id="d-p-watch" class="pill" style="left:222px;top:536px;width:544px;height:54px" src="assets/ui/p-watch.png" alt=""><img id="d-p-bri" class="pill" style="left:792px;top:536px;width:544px;height:54px" src="assets/ui/p-bri.png" alt=""><img id="d-p-music" class="pill" style="left:1362px;top:538px;width:336px;height:51px" src="assets/ui/p-music.png" alt="">
+  <div id="d-isl" class="isl" style="--w:357;--h:54;--r:24"><div class="in"><img id="d-closed" class="pane" style="width:357px;height:54px;margin-left:-178.5px" src="assets/ui/closed.png" alt=""><img id="d-nook1" class="pane" style="width:1224px;height:323px;margin-left:-612px" src="assets/ui/nook1.png" alt=""><img id="d-edit1" class="pane" style="width:1224px;height:612px;margin-left:-612px" src="assets/ui/edit1.png" alt=""><img id="d-edit2" class="pane" style="width:1697px;height:612px;margin-left:-848.5px" src="assets/ui/edit2.png" alt=""><img id="d-edit3" class="pane" style="width:1697px;height:612px;margin-left:-848.5px" src="assets/ui/edit3.png" alt=""><img id="d-edit4" class="pane" style="width:1697px;height:612px;margin-left:-848.5px" src="assets/ui/edit4.png" alt=""><img id="d-nook2" class="pane" style="width:1697px;height:323px;margin-left:-848.5px" src="assets/ui/nook2.png" alt=""><img id="d-drop1" class="pane" style="width:1088px;height:384px;margin-left:-544px" src="assets/ui/drop1.png" alt=""><img id="d-drop2" class="pane" style="width:1088px;height:384px;margin-left:-544px" src="assets/ui/drop2.png" alt=""><img id="d-conv1" class="pane" style="width:1088px;height:603px;margin-left:-544px" src="assets/ui/conv1.png" alt=""><img id="d-conv2" class="pane" style="width:1088px;height:603px;margin-left:-544px" src="assets/ui/conv2.png" alt=""><img id="d-conv4" class="pane" style="width:1088px;height:669px;margin-left:-544px" src="assets/ui/conv4.png" alt=""><img id="d-vol46" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol46.png" alt=""><img id="d-vol48" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol48.png" alt=""><img id="d-vol50" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol50.png" alt=""><img id="d-vol52" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol52.png" alt=""><img id="d-vol54" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol54.png" alt=""><img id="d-vol56" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol56.png" alt=""><img id="d-vol58" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol58.png" alt=""><img id="d-vol60" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol60.png" alt=""><img id="d-vol62" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/vol62.png" alt=""><img id="d-bri40" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri40.png" alt=""><img id="d-bri44" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri44.png" alt=""><img id="d-bri48" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri48.png" alt=""><img id="d-bri52" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri52.png" alt=""><img id="d-bri56" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri56.png" alt=""><img id="d-bri60" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri60.png" alt=""><img id="d-bri64" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri64.png" alt=""><img id="d-bri68" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri68.png" alt=""><img id="d-bri72" class="pane" style="width:1088px;height:109px;margin-left:-544px" src="assets/ui/bri72.png" alt=""><img id="d-buds" class="pane" style="width:1139px;height:205px;margin-left:-569.5px" src="assets/ui/buds.png" alt=""><img id="d-ag-work" class="pane" style="width:680px;height:68px;margin-left:-340px" src="assets/ui/ag-work.png" alt=""><img id="d-ag-panel1" class="pane" style="width:1088px;height:714px;margin-left:-544px" src="assets/ui/ag-panel1.png" alt=""><img id="d-ag-done" class="pane" style="width:680px;height:68px;margin-left:-340px" src="assets/ui/ag-done.png" alt=""><img id="d-nook2b" class="pane" style="width:1796px;height:342px;margin-left:-898px" src="assets/ui/nook2b.png" alt=""><div id="d-eq" class="eq"><i id="d-e1" style="left:4px"></i><i id="d-e2" style="left:12px"></i><i id="d-e3" style="left:20px"></i><i id="d-e4" style="left:28px"></i></div></div></div>
+  <div id="d-tray"><img id="d-ft1" src="assets/ui/ftray1.png" alt=""><img id="d-ft2" style="opacity:0" src="assets/ui/ftray2.png" alt=""></div>
+  <img id="d-part" src="assets/ui/music-part.png" alt=""><img id="d-file" class="file" src="assets/wall.jpg" alt="">
+  <svg id="d-cur" class="cur" viewBox="0 0 26 35" aria-hidden="true"><path d="M2 1.6v26.2l6.3-5.6 4 9.6 5-2.1-4-9.4h8.5z" fill="#fff" stroke="#111" stroke-width="1.9" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true }), K = window.K;
+    const T = t => t - 4, I = "#d-isl", C = "#d-cur", ease = "power2.inOut";   // T turns film time into this scene's time
+    const at = (px, py, w) => [960 - w / 2 + px, py];                          // a point inside a panel of width w
+    for (const [n, p] of [[1, 0], [2, 1.3], [3, .6], [4, 2], [5, 1.7]]) tl.fromTo(`#d-st${n}`, { scale: .82, rotation: -6 }, { scale: 1.08, rotation: 6, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 13 }, p - 1.3 < 0 ? 0 : p - 1.3);
+
+    [[1, .55], [2, .7], [3, .45], [4, .4], [5, .4]].forEach(([n, o]) => tl.fromTo(`#d-st${n}`, { opacity: 0 }, { opacity: o, duration: .9, ease: "none" }, .1 * n));
+    // 4.0 the island drops in with music
+    tl.fromTo(I, { y: -80 }, { y: 0, duration: .5, ease: K.spring }, T(4));
+    tl.set("#d-closed", { opacity: 1, filter: "blur(0px)", scale: 1 }, 0); tl.set("#d-eq", { opacity: 1 }, 0);
+    [[1, .35, 1, .17], [2, .95, .3, .21], [3, .5, 1.05, .15], [4, 1, .25, .19]].forEach(([n, a, b, d]) => tl.fromTo(`#d-e${n}`, { scaleY: a }, { scaleY: b, duration: d, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0));
+    K.swap(tl, ["#d-closed", "#d-eq"], "#d-nook1", T(4.5)); K.size(tl, I, T(4.48), 1224, 323, 48);
+    K.words(tl, "#d-t1", T(5)); K.words(tl, "#d-s1", T(5.22), { each: .035 });
+    K.sink(tl, "d", T(4.5), 118, 1);
+    tl.fromTo("#d-cre", { x: 90, y: 430 }, { x: 0, y: 78, duration: .7, ease: K.spring }, T(5));
+    for (const b of [6.5, 8.7, 8.95, 10.9]) K.blink(tl, "#d-shut", T(b));
+
+    // 6.0 Edit, 7.0 Add section, 8.0 PC stats, 9.0 to 9.5 the music goes across, 10.5 Done
+    tl.fromTo(C, { x: 1500, y: 1130, scale: 1, transformOrigin: "8% 5%" }, { x: at(564 * 1.7, 0, 1224)[0] + 18, y: 24 * 1.7 + 11, duration: .72, ease: "power3.inOut" }, T(5.22));
+    K.press(tl, C, T(6)); K.cut(tl, "#d-nook1", "#d-edit1", T(6)); K.size(tl, I, T(6), 1224, 612, 48);
+    K.move(tl, C, T(6.4), at(644.5 * 1.7, 0, 1224)[0] + 50, 218 * 1.7 + 12, .5); K.press(tl, C, T(7));
+    K.swap(tl, "#d-edit1", "#d-edit2", T(7)); K.size(tl, I, T(7), 1697, 612, 48);
+    K.move(tl, C, T(7.4), at(775 * 1.7, 0, 1697)[0] + 38, 262 * 1.7 + 12, .5); K.press(tl, C, T(8)); K.swap(tl, "#d-edit2", "#d-edit3", T(8), true);
+    K.move(tl, C, T(8.3), at(120 * 1.7, 0, 1697)[0], 118 * 1.7, .55); K.press(tl, C, T(8.95));
+    const a = at(9 * 1.7, 56 * 1.7, 1697);
+    tl.set("#d-part", { x: a[0], y: a[1], opacity: 1 }, T(8.96)); tl.to("#d-part", { scale: 1.05, rotation: -2.5, duration: .18, ease: "power2.out" }, T(8.97));
+    tl.to("#d-part", { x: a[0] + 1217, y: a[1] + 6, duration: .5, ease }, T(9)); tl.to(C, { x: "+=1217", y: "+=6", duration: .5, ease }, T(9));
+    tl.to("#d-part", { scale: 1, rotation: 0, duration: .1 }, T(9.46)); K.cut(tl, "#d-edit3", "#d-edit4", T(9.5)); tl.set("#d-part", { opacity: 0 }, T(9.57));
+    K.move(tl, C, T(9.85), at(843 * 1.7, 0, 1697)[0] + 18, 24 * 1.7 + 11, .55); K.press(tl, C, T(10.5));
+    K.cut(tl, "#d-edit4", "#d-nook2", T(10.5)); K.size(tl, I, T(10.5), 1697, 323, 48);
+    tl.to(C, { x: 1980, y: 760, duration: .7, ease: "power2.in" }, T(10.9));
+    K.leave(tl, "#d-t1", T(11.4)); K.leave(tl, "#d-s1", T(11.4)); tl.to("#d-cre", { y: 470, duration: .45, ease: "power2.in" }, T(11.4));
+    K.swap(tl, "#d-nook2", "#d-closed", T(11.5)); K.size(tl, I, T(11.5), 357, 54, 24);
+
+    // 12.0 the picture goes up to the island
+    K.pan(tl, "d", T(11.6), 300, .9);
+    K.words(tl, "#d-t2", T(12)); K.words(tl, "#d-s2", T(12.3), { each: .035 });
+    tl.set(C, { x: 760, y: 1140 }, T(12.1)); tl.set("#d-file", { x: 640, y: 1090, rotation: -7 }, T(12.1)); tl.set("#d-file", { opacity: 1 }, T(12.15));
+    tl.to(C, { x: 1260, y: 34, duration: .9, ease: "power2.inOut" }, T(12.15)); tl.to("#d-file", { x: 1140, y: -10, rotation: 3, scale: .72, duration: .9, ease: "power2.inOut" }, T(12.15));
+    K.swap(tl, "#d-closed", "#d-drop1", T(13)); K.size(tl, I, T(13), 1088, 384, 45);
+    const tile = [1260 - 544 + 285 * 1.6, 99 * 1.6];
+    tl.to(C, { x: tile[0] + 34, y: tile[1] + 46, duration: .42, ease }, T(13.34)); tl.to("#d-file", { x: tile[0] - 66, y: tile[1] + 8, rotation: 0, scale: .46, duration: .42, ease }, T(13.34));
+    K.cut(tl, "#d-drop1", "#d-drop2", T(13.68)); K.press(tl, C, T(14)); tl.to("#d-file", { opacity: 0, scale: .2, duration: .12, ease: "power2.in" }, T(13.97));
+    K.swap(tl, "#d-drop2", "#d-conv1", T(14)); K.size(tl, I, T(14), 1088, 603, 45);
+    K.move(tl, C, T(14.32), 716 + 164.5 * 1.6 + 18, 92.5 * 1.6 + 11, .36); K.press(tl, C, T(14.75)); K.swap(tl, "#d-conv1", "#d-conv2", T(14.75), true);
+    K.move(tl, C, T(14.98), 716 + 77 * 1.6 + 60, 345 * 1.6 + 11, .42); K.press(tl, C, T(15.5)); K.swap(tl, "#d-conv2", "#d-conv4", T(15.56), true); K.size(tl, I, T(15.52), 1088, 669, 45);
+    tl.to(C, { x: 1500, y: 1130, duration: .6, ease: "power2.in" }, T(16.1));
+    K.leave(tl, "#d-t2", T(16.55)); K.leave(tl, "#d-s2", T(16.55)); K.swap(tl, "#d-conv4", "#d-closed", T(16.6)); K.size(tl, I, T(16.6), 357, 54, 24);
+
+    // 17.0 or shake it
+    K.words(tl, "#d-t3", T(17)); K.words(tl, "#d-s3", T(17.25), { each: .035 });
+    tl.fromTo("#d-cre", { y: 470 }, { y: 30, duration: .6, ease: K.spring, immediateRender: false }, T(17.1)); K.blink(tl, "#d-shut", T(18.9));
+    tl.set("#d-file", { x: 1010, y: 1100, scale: 1, rotation: 5, opacity: 1 }, T(17)); tl.set(C, { x: 1150, y: 1180 }, T(17));
+    tl.to("#d-file", { x: 1190, y: 330, rotation: 0, duration: .56, ease: "power3.out" }, T(17.02)); tl.to(C, { x: 1330, y: 410, duration: .56, ease: "power3.out" }, T(17.02));
+    [[-105, 13], [105, -13], [-95, 11], [85, -10], [-40, 5], [0, 0]].forEach(([dx, r], n) => { const t = T(17.62 + n * .1); tl.to("#d-file", { x: 1190 + dx, rotation: r, duration: .1, ease: "sine.inOut" }, t); tl.to(C, { x: 1330 + dx, duration: .1, ease: "sine.inOut" }, t); });
+    tl.fromTo("#d-tray", { opacity: 0, scale: .4, y: -60, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: K.spring }, T(18.25));
+    tl.to("#d-file", { x: 1310, y: 616, scale: .5, duration: .36, ease }, T(18.62)); tl.to(C, { x: 1450, y: 700, duration: .36, ease }, T(18.62));
+    K.press(tl, C, T(19)); tl.to("#d-file", { opacity: 0, scale: .25, duration: .1 }, T(18.98)); K.cut(tl, "#d-ft1", "#d-ft2", T(19));
+    tl.to("#d-tray", { scale: 1.045, duration: .09, ease: "power2.out" }, T(19)); tl.to("#d-tray", { scale: 1, duration: .25, ease: "power2.out" }, T(19.09));
+    tl.to(C, { x: 1980, y: 900, duration: .55, ease: "power2.in" }, T(19.4));
+    K.leave(tl, "#d-t3", T(20.2)); K.leave(tl, "#d-s3", T(20.2)); tl.to("#d-tray", { opacity: 0, scale: .8, filter: "blur(8px)", duration: .2, ease: "power2.in" }, T(20.2)); tl.to("#d-cre", { y: 480, duration: .4, ease: "power2.in" }, T(20.15));
+
+    // 20.5 close to the island: only sky is left
+    K.pan(tl, "d", T(20.25), 0, .8); K.sink(tl, "d", T(20.25), 680, .9);
+    K.words(tl, "#d-t4", T(20.7)); K.words(tl, "#d-s4", T(20.95), { each: .03 });
+    const lv = [46, 48, 50, 52, 54, 56, 58, 60, 62], br = [40, 44, 48, 52, 56, 60, 64, 68, 72];
+    K.swap(tl, "#d-closed", "#d-vol46", T(21)); K.size(tl, I, T(20.98), 1088, 109, 45);
+    lv.slice(1).forEach((v, n) => K.cut(tl, `#d-vol${lv[n]}`, `#d-vol${v}`, T(21.5 + n * .067)));
+    K.swap(tl, "#d-vol62", "#d-bri40", T(22.5)); br.slice(1).forEach((v, n) => K.cut(tl, `#d-bri${br[n]}`, `#d-bri${v}`, T(23 + n * .067)));
+    K.swap(tl, "#d-bri72", "#d-buds", T(24)); K.size(tl, I, T(23.98), 1139, 205, 60);
+    K.leave(tl, "#d-t4", T(25.55)); K.leave(tl, "#d-s4", T(25.55));
+
+    // 26.0 the agent asks
+    K.swap(tl, "#d-buds", "#d-ag-work", T(25.8)); K.size(tl, I, T(25.78), 680, 68, 28); K.pan(tl, "d", T(25.7), 300, .9); K.sink(tl, "d", T(25.6), 54, 1);
+    K.words(tl, "#d-t5", T(26)); K.words(tl, "#d-s5", T(26.4), { each: .035 });
+    K.swap(tl, "#d-ag-work", "#d-ag-panel1", T(27)); K.size(tl, I, T(27), 1088, 714, 45);
+    tl.set(C, { x: 1100, y: 1130 }, T(27)); tl.to(C, { x: 716 + 61.5 * 1.6 + 18, y: 300 * 1.6 + 11, duration: .8, ease: "power3.inOut" }, T(27.5)); K.press(tl, C, T(28.5));
+    K.swap(tl, "#d-ag-panel1", "#d-ag-work", T(28.55)); K.size(tl, I, T(28.55), 680, 68, 28); tl.to(C, { x: 900, y: 1140, duration: .6, ease: "power2.in" }, T(28.8));
+    K.swap(tl, "#d-ag-work", "#d-ag-done", T(29.5)); tl.to(I, { scale: 1.05, duration: .1, ease: "power2.out", transformOrigin: "50% 0%" }, T(29.5)); tl.to(I, { scale: 1, duration: .3, ease: "power2.out" }, T(29.6));
+    K.leave(tl, "#d-t5", T(30.55)); K.leave(tl, "#d-s5", T(30.55));
+
+    // 31.0 six looks: the same desktop, photographed in each
+    K.pan(tl, "d", T(30.5), 0, .85); K.sink(tl, "d", T(30.5), 0, .85); K.swap(tl, "#d-ag-done", "#d-nook2b", T(31)); K.size(tl, I, T(31), 1796, 342, 50, .5);
+    K.words(tl, "#d-t6", T(31)); tl.fromTo("#d-n0", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: .2 }, T(31.35));
+    tl.to([1, 2, 3, 4, 5].map(n => `#d-st${n}`), { opacity: 0, duration: .25 }, T(31.2));
+    tl.set("#d-l0", { opacity: 1 }, T(31.7)); tl.set(I, { opacity: 0 }, T(31.7));
+    [32, 32.5, 33, 33.5, 34.5].forEach((t, k) => { tl.fromTo(`#d-l${k + 1}`, { opacity: 0 }, { opacity: 1, duration: .13, ease: "none" }, T(t)); tl.set(`#d-n${k}`, { opacity: 0 }, T(t)); tl.fromTo(`#d-n${k + 1}`, { opacity: 0, filter: "blur(7px)" }, { opacity: 1, filter: "blur(0px)", duration: .13 }, T(t) + .02); });
+    K.leave(tl, "#d-t6", T(35.72)); tl.to("#d-n5", { opacity: 0, filter: "blur(8px)", duration: .16 }, T(35.72)); 
+
+    // 36.0 everything that can be up there, falling out of it
+    tl.set(I, { y: -90, "--w": 357, "--h": 54, "--r": 24 }, T(34)); tl.set("#d-nook2b", { opacity: 0 }, T(34)); tl.set("#d-closed", { opacity: 1, filter: "blur(0px)", scale: 1 }, T(34));
+    tl.to("#d-looks", { opacity: 0, duration: .2, ease: "none" }, T(35.86)); tl.set(I, { opacity: 1 }, T(35.9)); tl.to(I, { y: 0, duration: .45, ease: K.spring }, T(36));
+    K.sink(tl, "d", T(35.9), 230, .9);
+    K.words(tl, "#d-t7", T(36.4), { each: .09 });
+    ['p-music', 'p-bri', 'p-watch', 'p-done', 'p-vol', 'p-quiet', 'p-usb', 'p-rec', 'p-low', 'p-charge', 'p-focus', 'p-buds', 'p-event', 'p-trip', 'p-timer'].forEach((n, k) => { const t = T(36.25 + k * .125); tl.fromTo("#d-" + n, { y: -260, scale: .55, filter: "blur(8px)" }, { y: 0, scale: 1, filter: "blur(0px)", duration: .62, ease: K.spring }, t); tl.to("#d-" + n, { opacity: 1, duration: .1 }, t + .02); });
+    K.leave(tl, "#d-t7", T(40.1)); ['p-music', 'p-bri', 'p-watch', 'p-done', 'p-vol', 'p-quiet', 'p-usb', 'p-rec', 'p-low', 'p-charge', 'p-focus', 'p-buds', 'p-event', 'p-trip', 'p-timer'].forEach((n, k) => tl.to("#d-" + n, { y: -120, opacity: 0, filter: "blur(8px)", duration: .2, ease: "power2.in" }, T(40.08 + k * .012)));
+    window.__timelines["desk"] = tl;
+  })();
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden}
+#root{background:#f1f1f2}
+#s-card{position:absolute;left:820px;top:234px;width:980px;height:551px;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgb(0 0 0/.24)}#s-card img{position:absolute;inset:0;width:100%;height:100%}
+#s-dim{position:absolute;inset:0;background:rgb(0 0 0/.34);opacity:0}
+#s-area{position:absolute;left:828px;top:242px;width:calc(var(--aw)*1px);height:calc(var(--ah)*1px);border:3px solid #f4f4f5;background:rgb(255 255 255/.12);opacity:0}
+#s-flash{position:absolute;inset:0;background:#fff;opacity:0}
+#s-cross{position:absolute;left:-24px;top:-24px;width:48px;height:48px;opacity:0;z-index:40}
+#s-panel{position:absolute;left:314px;top:0;width:1292px;height:519px}#s-panel img{position:absolute;left:0;top:0}
+#s-box{position:absolute;left:457px;top:315px;width:175px;height:152px;border:4px solid #ffd60a;opacity:0}
+  </style>
+  <div id="root" data-composition-id="capture" data-width="1920" data-height="1080">
+  <h2 id="s-t1" class="t dark clip" data-start="0" data-duration="2.3" style="left:110px;top:404px"><span>Capture</span><br><span>anything.</span></h2>
+  <p id="s-s1" class="s dark clip" data-start="0" data-duration="2.3" style="left:112px;top:614px"><span>Area,</span> <span>window</span><br><span>or</span> <span>full</span> <span>screen.</span></p>
+  <div id="s-card"><img src="assets/wall.jpg" alt=""><div id="s-dim"></div><div id="s-flash"></div></div>
+  <div id="s-area" style="--aw:0;--ah:0"></div>
+  <svg id="s-cross" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3v42M3 24h42" stroke="#111" stroke-width="6"/><path d="M24 4v40M4 24h40" stroke="#fff" stroke-width="2.6"/></svg>
+  <h2 id="s-t2" class="t dark mid clip" data-start="2.2" data-duration="3.4" style="top:650px;font-size:120px;line-height:136px"><span>Then</span> <span>draw</span> <span>on</span> <span>it.</span></h2>
+  <p id="s-s2" class="s dark mid clip" data-start="2.2" data-duration="3.4" style="top:804px"><span>Arrows,</span> <span>boxes,</span> <span>text</span> <span>and</span> <span>blackout.</span></p>
+  <div id="s-cam" class="full" style="overflow:visible"><div id="s-panel"><img id="s-m1" src="assets/ui/mark1.png" alt=""><img id="s-m2" style="opacity:0" src="assets/ui/mark2.png" alt=""><img id="s-m3" style="opacity:0" src="assets/ui/mark3.png" alt=""><img id="s-m4" style="opacity:0" src="assets/ui/mark4.png" alt=""><div id="s-box"></div><img id="s-clean" style="left:35px;top:147px;width:607px;height:341.5px;opacity:0" src="assets/wall.jpg" alt=""></div></div>
+  <svg id="s-cur" class="cur" viewBox="0 0 26 35" aria-hidden="true"><path d="M2 1.6v26.2l6.3-5.6 4 9.6 5-2.1-4-9.4h8.5z" fill="#fff" stroke="#111" stroke-width="1.9" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true }), K = window.K;
+    const C = "#s-cur", X = "#s-cross", S = 1920 / 607;
+    K.words(tl, "#s-t1", .02, { each: .1 }); K.words(tl, "#s-s1", .3, { each: .04 });
+    tl.fromTo("#s-card", { y: 760, scale: .9 }, { y: 0, scale: 1, duration: .6, ease: "power3.out" }, .02);
+    tl.to("#s-dim", { opacity: 1, duration: .14 }, .55); tl.fromTo(X, { x: 1240, y: 640 }, { x: 828, y: 242, duration: .34, ease: "power2.inOut" }, .4); tl.set(X, { opacity: 1 }, .5);
+    tl.set("#s-area", { opacity: 1 }, .77); tl.to("#s-area", { "--aw": 964, "--ah": 535, duration: .66, ease: "power2.inOut" }, .78); tl.to(X, { x: 828 + 964, y: 242 + 535, duration: .66, ease: "power2.inOut" }, .78);
+    tl.set(["#s-area", X, "#s-dim"], { opacity: 0 }, 1.5); tl.set("#s-flash", { opacity: .95 }, 1.5); tl.to("#s-flash", { opacity: 0, duration: .3, ease: "power2.out" }, 1.53);
+    // the picture goes up into the island, and the island opens with it
+    tl.to("#s-card", { x: -350, y: -640, scale: .3, duration: .55, ease: "power3.in" }, 1.75); K.leave(tl, "#s-t1", 1.85); K.leave(tl, "#s-s1", 1.85);
+    tl.fromTo("#s-panel", { y: -540 }, { y: 0, duration: .6, ease: K.spring }, 2.24);
+    K.words(tl, "#s-t2", 2.5, { each: .09 }); K.words(tl, "#s-s2", 2.85, { each: .04 });
+    tl.fromTo(C, { x: 1500, y: 1130, scale: 1, transformOrigin: "8% 5%" }, { x: 314 + 457, y: 315, duration: .62, ease: "power3.inOut" }, 2.8);
+    tl.set("#s-m2", { opacity: 1 }, 3.2);
+    tl.set("#s-box", { opacity: 1 }, 3.5); tl.fromTo("#s-box", { scaleX: .02, scaleY: .02, transformOrigin: "0 0" }, { scaleX: 1, scaleY: 1, duration: .42, ease: "power2.inOut" }, 3.5); tl.to(C, { x: 314 + 632, y: 467, duration: .42, ease: "power2.inOut" }, 3.5);
+    tl.set("#s-m3", { opacity: 1 }, 3.94); tl.set("#s-box", { opacity: 0 }, 3.97);
+    K.move(tl, C, 4.02, 314 + 289, 248, .38); tl.set("#s-m4", { opacity: 1 }, 4.5); tl.fromTo("#s-m4", { clipPath: "inset(0px 1003px 0px 0px)" }, { clipPath: "inset(0px 834px 0px 0px)", duration: .36, ease: "power2.inOut" }, 4.5); tl.set("#s-m4", { clipPath: "inset(0px 0px 0px 0px)" }, 4.88); K.move(tl, C, 4.5, 314 + 458, 352, .36);
+    tl.to(C, { x: 1400, y: 1140, duration: .5, ease: "power2.in" }, 4.95);
+    // through the picture, back to the desktop it shows
+    K.leave(tl, "#s-t2", 5.2); K.leave(tl, "#s-s2", 5.2);
+    tl.fromTo("#s-cam", { x: 0, y: 0, scale: 1, transformOrigin: "0 0" }, { x: -(314 + 35) * S, y: -147 * S, scale: S, duration: .7, ease: "power3.inOut" }, 5.26); tl.to("#s-clean", { opacity: 1, duration: .22 }, 5.42); tl.fromTo("#s-clean", { borderRadius: 12 }, { borderRadius: 0, duration: .3 }, 5.62);
+    window.__timelines["capture"] = tl;
+  })();
+  </script>
+</template>

@@ -1,0 +1,23 @@
+@font-face{font-family:Onest;src:url("fonts/onest.woff2") format("woff2");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#343434}
+.full{position:absolute;inset:0;overflow:hidden}
+.t,.s{position:absolute;font-family:Onest,sans-serif;font-weight:600;white-space:nowrap}
+.t{font-size:84px;line-height:96px;letter-spacing:-.035em}
+.s{font-size:37px;line-height:50px;letter-spacing:-.012em;font-weight:500}
+.t span,.s span{display:inline-block;white-space:pre}
+.mid{left:0;width:1920px;text-align:center}
+.lite{color:#fff}.s.lite{color:#ececed}.dark{color:#161616}.s.dark{color:#4d4d4f}
+.sky{position:absolute;inset:0;background:linear-gradient(#343434 0%,#3e3e3e 30%,#575757 62%,#858585 82%,#b8b8b8 100%)}
+.cloud{position:absolute;left:-160px;width:2240px;height:640px}
+.star{position:absolute;width:26px;height:26px}
+/* the island: a black tab with the app's shoulders. Its size comes from three variables */
+.isl{position:absolute;left:0;top:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);margin-left:calc(960px - var(--w)*.5px)}
+.isl::before,.isl::after{content:"";position:absolute;top:0;width:18px;height:18px}
+.isl::before{right:calc(100% - .5px);background:radial-gradient(circle at 0 100%,transparent 17.5px,#000 18.3px)}
+.isl::after{left:calc(100% - .5px);background:radial-gradient(circle at 100% 100%,transparent 17.5px,#000 18.3px)}
+.in{position:absolute;inset:0;background:#000;overflow:hidden;border-radius:0 0 calc(var(--r)*1px) calc(var(--r)*1px);box-shadow:0 24px 60px rgb(0 0 0/.28)}
+.pane{position:absolute;top:0;left:50%;opacity:0}
+.cur{position:absolute;left:0;top:0;width:52px;height:70px;z-index:50}
+.cre{position:absolute;right:0;width:520px;height:478px}
+.cre img{position:absolute;inset:0;width:100%;height:100%}

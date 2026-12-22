@@ -1,0 +1,33 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden}
+#root{background:#000}
+#t-num{left:0;width:1920px;top:150px;text-align:center;font-size:600px;line-height:600px;letter-spacing:-.06em;font-weight:700}
+#t-sub{top:770px;font-size:112px;line-height:126px}
+#t-list{position:absolute;left:238px;top:0;width:1444px;height:4079px}
+#t-over{position:absolute;left:481px;top:456px;width:958px;height:168px;border-radius:46px;background:rgb(255 255 255/.13);opacity:0}#t-hot{position:absolute;inset:0;background:#f1f1f2;clip-path:circle(0px at 1018px 568px)}
+  </style>
+  <div id="root" data-composition-id="tools" data-width="1920" data-height="1080">
+  <div id="t-cam" class="full" style="overflow:visible"><img id="t-list" src="assets/ui/apps-all.png" alt="Every tool in SuperDock"></div>
+  <div id="t-head" class="full"><h1 id="t-num" class="t lite"><span>109</span></h1><h2 id="t-sub" class="t lite mid"><span>tools.</span> <span>One</span> <span>island.</span></h2></div>
+  <div id="t-over"></div><div id="t-hot"></div>
+  <svg id="t-cur" class="cur" viewBox="0 0 26 35" aria-hidden="true"><path d="M2 1.6v26.2l6.3-5.6 4 9.6 5-2.1-4-9.4h8.5z" fill="#fff" stroke="#111" stroke-width="1.9" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true }), K = window.K;
+    const C = "#t-cur", s = 2.1, cx = 492.6, cy = 273.7;
+    tl.fromTo("#t-num span", { opacity: 0, scale: 1.25, filter: "blur(30px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .3, ease: "power4.out" }, .02);
+    K.words(tl, "#t-sub", .3, { each: .12 });
+    // the list runs down past the number and stops at its first line
+    tl.to("#t-head", { y: 1180, duration: .9, ease: "power3.in" }, 1.5);
+    tl.fromTo("#t-list", { y: -4240 }, { y: 0, duration: 2.55, ease: "power3.inOut" }, 1.62);
+    tl.fromTo("#t-cam", { x: 0, y: 0, scale: 1, transformOrigin: "0 0" }, { x: 960 - cx * s, y: 540 - cy * s, scale: s, duration: .7, ease: "power3.inOut" }, 4.1);
+    tl.fromTo(C, { x: 1560, y: 1130, scale: 1, transformOrigin: "8% 5%" }, { x: 1010, y: 560, duration: .7, ease: "power3.inOut" }, 4.22);
+    tl.to("#t-over", { opacity: 1, duration: .12 }, 4.82); K.press(tl, C, 5);
+    tl.fromTo("#t-hot", { clipPath: "circle(0px at 1018px 568px)" }, { clipPath: "circle(1240px at 1018px 568px)", duration: .4, ease: "power2.in" }, 5.02);
+    tl.to(C, { opacity: 0, duration: .12 }, 5.3);
+    window.__timelines["tools"] = tl;
+  })();
+  </script>
+</template>

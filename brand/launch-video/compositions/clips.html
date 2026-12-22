@@ -1,0 +1,42 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden}
+#root{background:#f1f1f2}
+#c-line{position:absolute;left:0;top:0;font-size:150px;line-height:176px;letter-spacing:-.045em;padding:0 24px;white-space:nowrap}
+#c-sel{position:absolute;left:0;top:14px;bottom:10px;width:100%;background:#c9c9cc;border-radius:10px}#c-txt{position:relative}
+#c-keys{position:absolute;left:0;top:640px;width:1920px;display:flex;justify-content:center;gap:16px}
+.key{height:84px;min-width:84px;padding:0 26px;border-radius:18px;background:#fff;box-shadow:inset 0 -5px 0 #d5d5d8,0 0 0 2px #d5d5d8;font:600 34px/78px Onest,sans-serif;color:#161616;text-align:center}
+  </style>
+  <div id="root" data-composition-id="clips" data-width="1920" data-height="1080">
+  <div id="c-line" class="t dark"><div id="c-sel"></div><span id="c-txt">Copied it once?</span></div>
+  <div id="c-keys"><div id="c-k1" class="key">Ctrl</div><div id="c-k2" class="key">C</div></div>
+  <h2 id="c-t" class="t dark mid clip" data-start="2.1" data-duration="3.3" style="top:560px;font-size:120px;line-height:136px"><span>It's</span> <span>still</span> <span>here.</span></h2>
+  <p id="c-s" class="s dark mid clip" data-start="2.1" data-duration="3.3" style="top:712px"><span>Text,</span> <span>links,</span> <span>pictures,</span> <span>files</span> <span>and</span> <span>colours,</span> <span>ready</span> <span>to</span> <span>use</span> <span>again.</span></p>
+  <div id="c-isl" class="isl" style="--w:357;--h:54;--r:24"><div class="in" style="box-shadow:0 30px 80px rgb(0 0 0/.22)"><img id="c-closed" class="pane" style="width:357px;height:54px;margin-left:-178.5px" src="assets/ui/closed.png" alt=""><img id="c-clips" class="pane" style="width:1482px;height:422px;margin-left:-741px" src="assets/ui/clips.png" alt=""></div></div>
+  <svg id="c-cur" class="cur" viewBox="0 0 26 35" aria-hidden="true"><path d="M2 1.6v26.2l6.3-5.6 4 9.6 5-2.1-4-9.4h8.5z" fill="#fff" stroke="#111" stroke-width="1.9" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true }), K = window.K;
+    const L = "#c-line", C = "#c-cur", I = "#c-isl", w = 1093, x0 = 960 - w / 2;
+    tl.set("#c-closed", { opacity: 1 }, 0); tl.fromTo(I, { y: -80 }, { y: 0, duration: .45, ease: K.spring }, 0);
+    tl.fromTo(L, { x: x0, y: 400, opacity: 0, filter: "blur(20px)", scale: 1, transformOrigin: "0 0" }, { opacity: 1, filter: "blur(0px)", duration: .22, ease: "power3.out" }, .02);
+    tl.fromTo("#c-sel", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .55, ease: "power2.inOut" }, .72);
+    tl.fromTo(C, { x: x0 - 260, y: 880, scale: 1, transformOrigin: "8% 5%" }, { x: x0 + 14, y: 492, duration: .5, ease: "power2.inOut" }, .16);
+    tl.to(C, { x: x0 + w - 12, y: 500, duration: .55, ease: "power2.inOut" }, .72);
+    tl.fromTo(".key", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: K.spring, stagger: .05 }, 1.05);
+    tl.to(".key", { y: 7, duration: .06, ease: "power2.in" }, 1.44); tl.to(".key", { y: 0, duration: .14, ease: "power2.out" }, 1.56);
+    tl.to(".key", { opacity: 0, filter: "blur(8px)", duration: .16 }, 1.82); tl.to(C, { x: 1990, y: 860, duration: .5, ease: "power2.in" }, 1.6);
+    // the words fly up into the first card, where the app keeps them
+    K.swap(tl, "#c-closed", "#c-clips", 1.9); K.size(tl, I, 1.88, 1482, 422, 53);
+    tl.to("#c-sel", { opacity: 0, duration: .2 }, 1.75); tl.to("#c-txt", { color: "#ffffff", duration: .22 }, 1.92);
+    tl.to(L, { x: 960 - 741 + 22, y: 108, scale: .17, duration: .55, ease: "power3.inOut" }, 1.74); tl.to(L, { opacity: 0, duration: .09 }, 2.24);
+    K.words(tl, "#c-t", 2.3, { each: .1 }); K.words(tl, "#c-s", 2.62, { each: .035 });
+    K.leave(tl, "#c-t", 5.3); K.leave(tl, "#c-s", 5.3);
+    // the island grows until it is the whole frame
+    tl.to("#c-clips", { opacity: 0, filter: "blur(16px)", scale: 1.12, transformOrigin: "50% 0%", duration: .24, ease: "power2.in" }, 5.46);
+    K.size(tl, I, 5.46, 2100, 1240, 10, .62, "power3.inOut");
+    window.__timelines["clips"] = tl;
+  })();
+  </script>
+</template>

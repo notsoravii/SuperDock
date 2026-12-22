@@ -1,0 +1,32 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden}
+#root{background:#f1f1f2}
+.lap{position:absolute;inset:0}.lid{position:absolute;left:442px;top:232px;width:1036px;height:606px;border-radius:26px 26px 6px 6px;background:#0b0b0c;box-shadow:inset 0 0 0 2px #3d3d3f,0 40px 90px rgb(0 0 0/.20)}
+.scr{position:absolute;left:460px;top:250px;width:1000px;height:562.5px;display:block}
+.base{position:absolute;left:340px;top:838px;width:1240px;height:30px;border-radius:3px 3px 26px 26px;background:linear-gradient(#d9d9db,#a9a9ac 45%,#7c7c80)}.lip{position:absolute;left:850px;top:838px;width:220px;height:11px;border-radius:0 0 12px 12px;background:#98989b}
+#o-row{position:absolute;left:0;top:478px;width:1920px;height:120px;display:flex;align-items:center;justify-content:center;gap:28px}
+#o-logo{width:104px;height:104px}#o-line{position:static}
+#o-big{top:392px;font-size:230px;line-height:270px;letter-spacing:-.05em;font-weight:700}
+  </style>
+  <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
+  <div id="o-row"><img id="o-logo" src="assets/logo.png" alt="SuperDock"><h2 id="o-line" class="t dark"><span>The</span> <span>top</span> <span>of</span> <span>your</span> <span>screen</span> <span>is</span></h2></div>
+  <h1 id="o-big" class="t dark mid"><span id="o-word">empty.</span></h1>
+  <div id="o-lap" class="lap"><div class="lid"></div><img class="scr" src="assets/wall.jpg" alt=""><div class="base"></div><div class="lip"></div></div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true }), K = window.K;
+    tl.fromTo("#o-logo", { scale: .86 }, { scale: 1, duration: .45, ease: K.spring }, 0); // on screen from the first frame, which is the thumbnail
+    tl.fromTo("#o-line span:not(:first-child)", { opacity: 0, y: 22, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .34, ease: "power3.out", stagger: .16 }, .1);
+    // one line gives way to one word, on the beat
+    tl.to("#o-row", { opacity: 0, filter: "blur(16px)", scale: .94, duration: .16, ease: "power2.in" }, 1.86);
+    tl.fromTo("#o-word", { opacity: 0, filter: "blur(26px)", scale: 1.16 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: .24, ease: "power4.out" }, 1.98);
+    tl.to("#o-big", { y: -408, scale: .6, duration: .6, ease: "power3.out" }, 2.56);
+    tl.fromTo("#o-lap", { x: 0, y: 900, scale: 1, transformOrigin: "0 0" }, { y: 0, duration: .62, ease: "power3.out" }, 2.56);
+    tl.to("#o-big", { y: -760, filter: "blur(6px)", duration: .5, ease: "power2.in" }, 3.2);
+    tl.to("#o-lap", { x: -883.2, y: -480, scale: 1.92, duration: .78, ease: "power3.inOut" }, 3.2);
+    window.__timelines["open"] = tl;
+  })();
+  </script>
+</template>

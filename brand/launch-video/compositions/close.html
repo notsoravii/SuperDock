@@ -1,0 +1,45 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden}
+#root{background:#f1f1f2}
+.lap{position:absolute;inset:0}.lid{position:absolute;left:442px;top:232px;width:1036px;height:606px;border-radius:26px 26px 6px 6px;background:#0b0b0c;box-shadow:inset 0 0 0 2px #3d3d3f,0 40px 90px rgb(0 0 0/.20)}
+.scr{position:absolute;left:460px;top:250px;width:1000px;height:562.5px;display:block}
+.base{position:absolute;left:340px;top:838px;width:1240px;height:30px;border-radius:3px 3px 26px 26px;background:linear-gradient(#d9d9db,#a9a9ac 45%,#7c7c80)}.lip{position:absolute;left:850px;top:838px;width:220px;height:11px;border-radius:0 0 12px 12px;background:#98989b}
+#e-tile{position:absolute;left:800px;top:270px;width:320px;height:320px}
+#e-name{top:622px;font-size:150px;line-height:170px;letter-spacing:-.045em;font-weight:700}#e-sub{top:806px;font-size:36px;line-height:48px}
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+  <div id="e-back" class="full" style="opacity:0"><div id="e-lap" class="lap"><div class="lid"></div><img class="scr" src="assets/wall.jpg" alt=""><div class="base"></div><div class="lip"></div></div></div>
+  <div id="e-world" class="full"><div class="sky"></div>
+  <svg id="e-st1" class="star" style="left:262px;top:148px;width:26px;height:26px;opacity:0.55" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="e-st2" class="star" style="left:1700px;top:250px;width:30px;height:30px;opacity:0.7" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="e-st3" class="star" style="left:1530px;top:424px;width:16px;height:16px;opacity:0.45" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="e-st4" class="star" style="left:806px;top:206px;width:15px;height:15px;opacity:0.4" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg><svg id="e-st5" class="star" style="left:46px;top:642px;width:18px;height:18px;opacity:0.4" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C13.9 8.2 17.8 12.1 26 13C17.8 13.9 13.9 17.8 13 26C12.1 17.8 8.2 13.9 0 13C8.2 12.1 12.1 8.2 13 0Z" fill="#fff"/></svg>
+  <img id="e-cb" class="cloud" style="top:470px" src="assets/cloud-back.png" alt="">
+  <img id="e-cm" class="cloud" style="top:520px" src="assets/cloud-mid.png" alt="">
+  <div id="e-cre" class="cre" data-layout-allow-overflow style="top:560px"><img src="assets/creature.png" alt=""><img id="e-shut" style="opacity:0" src="assets/creature-shut.png" alt=""></div>
+  <img id="e-cf" class="cloud" style="top:580px" src="assets/cloud-front.png" alt="">
+  <h2 id="e-t" class="t lite mid clip" data-start="0" data-duration="3" style="top:372px;font-size:150px;line-height:166px"><span>Works</span> <span>offline.</span></h2>
+  <p id="e-s" class="s lite mid clip" data-start="0" data-duration="3" style="top:558px;font-size:38px;line-height:52px"><span>No</span> <span>account.</span> <span>Your</span> <span>files</span> <span>stay</span> <span>on</span> <span>this</span> <span>PC.</span></p>
+  <div id="e-isl" class="isl" style="--w:357;--h:54;--r:24"><div class="in"><img id="e-closed" class="pane" style="width:357px;height:54px;margin-left:-178.5px" src="assets/ui/closed.png" alt=""></div></div></div>
+  <img id="e-tile" src="assets/logo.png" alt="SuperDock">
+  <h1 id="e-name" class="t dark mid"><span>SuperDock</span></h1><p id="e-sub" class="s dark mid"><span>For</span> <span>Windows</span> <span>11</span> <span>and</span> <span>10</span></p>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true }), K = window.K;
+    tl.set("#e-closed", { opacity: 1 }, 0); tl.fromTo("#e-isl", { y: -80 }, { y: 0, duration: .5, ease: K.spring }, .05);
+    [[1, .55], [2, .7], [3, .45], [4, .4], [5, .4]].forEach(([n, o]) => tl.fromTo(`#e-st${n}`, { opacity: 0 }, { opacity: o, duration: .7, ease: "none" }, .08 * n));
+    K.words(tl, "#e-t", .12, { each: .12 }); K.words(tl, "#e-s", .3, { each: .045 });
+    tl.fromTo("#e-cre", { x: 90, y: 430 }, { x: 0, y: -20, duration: .7, ease: K.spring }, .35);
+    for (const b of [1.25, 2.1, 2.32]) K.blink(tl, "#e-shut", b);
+    K.leave(tl, "#e-t", 2.42); K.leave(tl, "#e-s", 2.42); tl.to("#e-cre", { y: 480, duration: .36, ease: "power2.in" }, 2.42); tl.to("#e-isl", { y: -90, duration: .3, ease: "power2.in" }, 2.45);
+    tl.to([1, 2, 3, 4, 5].map(n => `#e-st${n}`), { opacity: 0, duration: .25 }, 2.5);
+    // out of the laptop, which becomes the tile
+    tl.set("#e-back", { opacity: 1 }, 2.8); tl.set("#e-world", { opacity: 0 }, 2.84);
+    tl.fromTo("#e-lap", { x: -883.2, y: -480, scale: 1.92, transformOrigin: "0 0" }, { x: 0, y: -40, scale: 1, duration: .84, ease: "power3.inOut" }, 2.84);
+    tl.to("#e-lap", { x: 960 - 960 * .2, y: 430 - 531 * .2, scale: .2, filter: "blur(9px)", duration: .32, ease: "power3.in" }, 3.72); tl.to("#e-lap", { opacity: 0, duration: .08 }, 3.98);
+    tl.fromTo("#e-tile", { opacity: 0, scale: .62 }, { opacity: 1, duration: .07, ease: "none" }, 3.98); tl.fromTo("#e-tile", { scale: .62 }, { scale: 1, duration: .6, ease: K.spring, immediateRender: false }, 3.98);
+    tl.fromTo("#e-name span", { clipPath: "inset(-10% 100% -20% 0%)", x: -40 }, { clipPath: "inset(-10% -4% -20% 0%)", x: 0, duration: .5, ease: "power3.out" }, 4.5);
+    K.words(tl, "#e-sub", 5, { each: .07 });
+    window.__timelines["close"] = tl;
+  })();
+  </script>
+</template>
