@@ -140,8 +140,16 @@ fn clear(dir: &Path, older_than: u64) -> u64 {
 
 /// Copies SuperDock made for itself, in `work` and `clips`. They go after a week, unless a saved list still names them.
 pub fn own_files() -> R<u64> {
+    if after_damage(&host().data) {
+        return Ok(0);
+    }
     let saved = serde_json::to_string(&host().store.all()?)?;
     Ok(unused(&folder("work")?, &saved, 7 * 86_400) + unused(&folder("clips")?, &saved, 7 * 86_400))
+}
+/// A damaged database was set aside here, so the lists may be old or empty and the files may be all that is left.
+fn after_damage(data: &Path) -> bool {
+    let aside = |e: std::fs::DirEntry| e.file_name().to_string_lossy().starts_with("superdock.damaged-");
+    std::fs::read_dir(data).map_or(true, |d| d.flatten().any(aside))
 }
 fn unused(dir: &Path, saved: &str, older_than: u64) -> u64 {
     let mut freed = 0;
@@ -311,6 +319,9 @@ mod tests {
         assert_eq!(unused(&d, &saved, 3600), 0, "new files stay");
         assert_eq!(unused(&d, &saved, 0), 4);
         assert!(d.join("1 kept.png").exists() && d.join("3 \u{e9}t\u{e9}.png").exists() && !d.join("2 gone.png").exists());
+        assert!(!after_damage(&d));
+        std::fs::write(d.join("superdock.damaged-17"), "").unwrap();
+        assert!(after_damage(&d), "nothing is cleared while a damaged database waits there");
         std::fs::remove_dir_all(d).unwrap();
     }
 

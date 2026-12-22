@@ -6,7 +6,7 @@ Everything is set inside SuperDock, under the gear and in each app. There is no 
 
 `%APPDATA%\app.superdock.desktop`. What each file holds is in [ARCHITECTURE.md](ARCHITECTURE.md#data). **About SuperDock** opens the folder and makes a backup.
 
-SuperDock clears by itself, once a day: files in `work` and `clips` that are older than a week and that no saved list names any more.
+SuperDock clears by itself, once a day: files in `work` and `clips` that are older than a week and that no saved list names any more. It clears nothing while a damaged database is set aside.
 
 ## Environment variables
 

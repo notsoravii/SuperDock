@@ -24,7 +24,7 @@ const NO_NETWORK: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenPr
     --disable-background-networking --disable-component-update --disable-sync --no-pings --autoplay-policy=no-user-gesture-required --renderer-process-limit=1";
 
 fn window(app: &tauri::AppHandle, name: &str, page: &str) -> tauri::Result<WebviewWindow> {
-    WebviewWindowBuilder::new(app, name, WebviewUrl::App(page.into()))
+    let mut w = WebviewWindowBuilder::new(app, name, WebviewUrl::App(page.into()))
         .title("SuperDock")
         .transparent(true)
         .decorations(false)
@@ -37,8 +37,12 @@ fn window(app: &tauri::AppHandle, name: &str, page: &str) -> tauri::Result<Webvi
         .disable_drag_drop_handler()
         .additional_browser_args(NO_NETWORK)
         // the page never leaves its own files, whatever a pasted link or a clip says
-        .on_navigation(|u| u.host_str() == Some("tauri.localhost") || u.scheme() == "tauri")
-        .build()
+        .on_navigation(|u| u.host_str() == Some("tauri.localhost") || u.scheme() == "tauri");
+    // a trial copy has its own data, and what the web view keeps is part of that
+    if let Some(d) = std::env::var_os("SUPERDOCK_DATA") {
+        w = w.data_directory(PathBuf::from(d).join("web"));
+    }
+    w.build()
 }
 
 pub fn make_main(app: &tauri::AppHandle) -> tauri::Result<WebviewWindow> {

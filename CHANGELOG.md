@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0
+
+### Removed
+- The built-in assistant, and Translate, which needed it. Their saved address, key, settings and conversations are deleted at the first start
+
+### Added
+- A new logo, in the app, the installer, the taskbar and the tray
+- Documents for installing, configuration, problems and contributing
+
+### Changed
+- Less work at rest: only programs that use the camera or microphone right now are looked up, and the file index no longer reads pictures and programs whole to find out they are not text
+- Pictures that replace each other, such as covers and the desktop behind the glass, no longer pile up in memory
+- Copied pictures and temporary results that no list names any more are cleared after a week
+
+### Fixed
+- Pressing a tool right after dropping a file did nothing. It now runs as soon as the file is known
+- When an update did not start and was taken back, the faulty version kept running until the next start
+- A trial copy with its own data shared the web view's storage with the installed one
+- An app that an update took away kept its place among the six in the Nook
+- Uninstalling left a version behind that had been set aside
+
 ## 1.1.0
 
 ### Added

@@ -17,4 +17,4 @@ SuperDock says so at the next start. `logs\crash.log` and `logs\superdock.log` i
 
 ## Damaged data
 
-A damaged database is set aside at the start and the last backup takes its place. To go back to the backup yourself, quit SuperDock, delete `superdock.db`, `superdock.db-wal` and `superdock.db-shm`, and rename `superdock.backup` to `superdock.db`.
+A damaged database is set aside at the start as `superdock.damaged-<number>`, and the last backup takes its place. While that file is there, SuperDock clears no old files, so nothing more is lost. Delete it when you no longer need it. To go back to the backup yourself, quit SuperDock, delete `superdock.db`, `superdock.db-wal` and `superdock.db-shm`, and rename `superdock.backup` to `superdock.db`.
