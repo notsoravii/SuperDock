@@ -7,7 +7,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 UI, SITE = ROOT / 'ui', ROOT / 'Web Page/webpage/superdock'
 PLAY = SITE / 'play'
-OURS = {'desk.js', 'pc.js', 'desk.css', 'data.js', 'lib'}
+OURS = {'desk.js', 'pc.js', 'desk.css', 'data.js', 'small.html', 'lib'}
 
 for old in PLAY.iterdir():  # what a build before this one copied
     if old.name not in OURS:
@@ -21,7 +21,7 @@ page = (UI / 'index.html').read_text('utf8')
 first = '<script src="host.js"></script>'
 assert page.count(first) == 1 and page.count('<title>SuperDock</title>') == 1
 page = page.replace(first, '<script src="lib/qrcode.js"></script>\n<script src="data.js"></script>\n<script src="desk.js"></script>\n<script src="pc.js"></script>\n' + first)
-page = page.replace('<title>SuperDock</title>', '<title>Try SuperDock on a practice PC</title>\n<meta name="description" content="The real SuperDock interface on a pretend Windows PC in your browser. Nothing you do here is uploaded.">\n<link rel="icon" href="../icon.png">')
+page = page.replace('<title>SuperDock</title>', '<title>Try SuperDock on a practice PC</title>\n<meta name="description" content="The real SuperDock interface on a pretend Windows PC in your browser. Nothing you do here is uploaded.">\n<link rel="icon" href="../favicon.png">\n<script>if(!new URLSearchParams(location.search).has("any")&&(innerWidth<900||innerHeight<540))location.replace("small.html")</script>')
 (PLAY / 'index.html').write_text(page, 'utf8', newline='\n')
 
 b64 = lambda b: base64.b64encode(b).decode()

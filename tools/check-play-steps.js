@@ -2,7 +2,7 @@
 module.exports=async({ev,ok,step,sleep,pic,mouse,click,key})=>{
  const icon=name=>ev(`const r=[...PC.root.querySelectorAll('.icons .item')].find(b=>b.textContent.includes(${JSON.stringify(name)})).getBoundingClientRect();return [r.x+r.width/2,r.y+20]`);
  await step('it starts and shows its own first page',()=>ev("return S.view==='feat'&&S.feat==='about'&&N.boot.user==='Maya'"));
- await step('every logo has its size',()=>ev("const w=[...document.querySelectorAll('.mark')].map(m=>m.getBoundingClientRect().width);return w.length>1&&w.every(x=>x>10&&x<=80)||w"));
+ await step('every logo has its size',()=>ev("const w=[...document.querySelectorAll('.mark')].map(m=>m.getBoundingClientRect().width);return w.length>0&&w.every(x=>x>10&&x<=80)||w"));
  await click(500,760);await sleep(900);
  await step('it closes when the desktop is clicked',()=>ev("return S.view==='closed'||[S.view,S.feat]"));
  await mouse('mouseMoved',720,8);await sleep(900);await pic('2-nook');

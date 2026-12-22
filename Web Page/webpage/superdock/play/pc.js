@@ -351,6 +351,5 @@ window.__TAURI__={core:{async invoke(name,a,o){
 const learn=({files:id},list)=>{done('drop');later(()=>tell({t:'files',id,files:[...list].map(f=>pc.info(pc.real.get(f)||pc.put(at('Downloads'),f.name||'Picture.png',f)))}))};
 window.chrome??={};try{window.chrome.webview={postMessageWithAdditionalObjects:learn}}catch{Object.defineProperty(window,'chrome',{value:{webview:{postMessageWithAdditionalObjects:learn}}})}
 setInterval(()=>{if(s.dead)return;if(!s.plug&&s.batt>5)s.batt--;else if(s.plug&&s.batt<100)s.batt++;tell({t:'battery',v:battery()});show()},9e4);
-if(new URLSearchParams(location.search).has('any')||innerWidth>=900&&innerHeight>=540);else{const n=pc.make('<div class="small"><h2>The practice PC needs a larger screen</h2><p>It is a whole Windows desktop with a mouse and a keyboard. Open this page on a computer, or make this window larger.</p><a class="b go" href="../index.html">Back to the website</a><button class="b">Open it anyway</button></div>');n.querySelector('button').onclick=()=>n.remove();pc.top.append(n);addEventListener('resize',()=>{if(innerWidth>=900&&innerHeight>=540)n.remove()})}
 document.body.dataset.pc='ready';
 })();

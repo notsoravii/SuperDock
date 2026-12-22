@@ -36,7 +36,10 @@ def main():
     each = [size(n) for n in sizes]
     each[-1].save(ROOT / 'app/icons/icon.ico', sizes=[(n, n) for n in sizes], append_images=each[:-1])
     size(192).save(ROOT / 'ui/logo.png', optimize=True)
-    size(256).save(ROOT / 'Web Page/webpage/superdock/icon.png', optimize=True)
+    site = ROOT / 'Web Page/webpage/superdock'
+    size(256).save(site / 'icon.png', optimize=True)
+    size(64).save(site / 'favicon.png', optimize=True)
+    size(84).save(site / 'logo-84.webp', quality=88, method=6)  # shown at 28, sharp on a phone
 
 
 if __name__ == '__main__':

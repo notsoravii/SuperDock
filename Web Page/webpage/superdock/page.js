@@ -13,10 +13,10 @@ $('.tabs').onkeydown=e=>{
   const n=tabs.indexOf(document.activeElement),to={ArrowRight:n+1,ArrowLeft:n-1,Home:0,End:tabs.length-1}[e.key];
   if(to==null)return;e.preventDefault();const t=tabs[(to+tabs.length)%tabs.length];show(t);t.focus();
 };
-// the widest screen is 922 and the tallest 436, and both must leave room for the words
-const fit=()=>hero.style.setProperty('--k',Math.max(.6,Math.min(1,(innerWidth-430)/922,innerHeight*.5/480)).toFixed(3));
-fit();addEventListener('resize',fit);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){live.classList.add('shut');setTimeout(()=>live.classList.remove('shut'),450)}
+addEventListener('resize',fit); // fit() is in index.html
+// on a slow connection the words can be read before this file is there. They then stay, instead of leaving to make an entrance
+const late=performance.now()-(performance.getEntriesByName('first-contentful-paint')[0]?.startTime??Infinity)>400;
+if(!late&&!matchMedia('(prefers-reduced-motion:reduce)').matches){live.classList.add('shut');setTimeout(()=>live.classList.remove('shut'),450)}
 
 new IntersectionObserver(([e])=>{$('.mini').inert=e.isIntersecting},{rootMargin:'-120px 0px 0px'}).observe(hero);
 
@@ -33,6 +33,10 @@ find.oninput=list;$('.find').hidden=false;list();
 
 // the wallpaper's hills again, in pixels: high at the sides, low behind the words
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// what is far down the page is loaded and drawn shortly before it is reached
+const near=(n,f)=>new IntersectionObserver((all,o)=>{if(all.some(e=>e.isIntersecting)){o.disconnect();f()}},{rootMargin:'800px 0px'}).observe(n);
+for(const n of $$('[data-day]'))near(n,()=>n.classList.add('near'));
 
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), sky=rgb('#e4e9f0'),cloud=rgb('#f7f9fc');
 const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]; // ordered dither, so shades meet in a pixel pattern
@@ -101,10 +105,10 @@ function drift(c,paint){
     g.putImageData(img,0,0);
   }
   // the name is drawn once the typeface is there
-  document.fonts.load('700 40px Onest').finally(()=>{
+  near(c,()=>document.fonts.load('700 40px Onest').finally(()=>{
     new ResizeObserver(size).observe(c);drift(c,paint);
     if(!calm)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){from=performance.now();o.disconnect()}},{threshold:.45}).observe(c);
-  });
+  }));
 }
 
 /* ---------- the night over the privacy words ---------- */
@@ -126,11 +130,12 @@ function drift(c,paint){
     }
     g.putImageData(img,0,0);
   }
-  new ResizeObserver(size).observe(c);drift(c,paint);
+  near(c,()=>{new ResizeObserver(size).observe(c);drift(c,paint)});
 }
 
 /* ---------- the film ---------- */
 const reel=$('.reel video'),roll=$('.reel .btn');
+near(reel,()=>reel.poster=reel.dataset.poster);
 roll.hidden=false;roll.onclick=()=>{reel.play();reel.focus()};reel.onplay=()=>roll.hidden=true;reel.onended=()=>{reel.load();roll.hidden=false}; // load() brings the cover back
 
 /* ---------- motion ---------- */
@@ -138,9 +143,9 @@ roll.hidden=false;roll.onclick=()=>{reel.play();reel.focus()};reel.onplay=()=>ro
 const M=!calm&&window.Motion, soft={type:'spring',stiffness:120,damping:20}, quick={type:'spring',stiffness:420,damping:26};
 const dealt=()=>{if(M)M.animate(apps.filter(a=>!a.hidden).slice(0,24),{opacity:[0,1],y:[16,0]},{...soft,delay:M.stagger(.02)})};
 if(M){
-  const h=$('.hero h1'),first=h.firstChild;first.replaceWith(...first.textContent.trim().split(' ').flatMap(w=>[Object.assign(document.createElement('span'),{textContent:w}),' ']));
+  if(!late){const h=$('.hero h1'),first=h.firstChild;first.replaceWith(...first.textContent.trim().split(' ').flatMap(w=>[Object.assign(document.createElement('span'),{textContent:w}),' ']));
   M.animate('.hero h1>span',{opacity:[0,1],y:[36,0]},{...soft,delay:M.stagger(.05,{startDelay:.25})});
-  M.animate('.hero .say,.hero .acts',{opacity:[0,1],y:[20,0]},{...soft,delay:M.stagger(.1,{startDelay:.6})});
+  M.animate('.hero .say,.hero .acts',{opacity:[0,1],y:[20,0]},{...soft,delay:M.stagger(.1,{startDelay:.6})})}
   M.scroll(M.animate('.pix',{y:[0,-60]},{ease:'linear'}),{target:hero,offset:['start start','end start']});
 
   // each kind of block arrives in its own way, once
@@ -162,7 +167,7 @@ if(M){
   enter('.get dl',':scope>div',{x:[32,0]},.1);
 
   // the underlines draw themselves from left to right
-  for(const n of $$('.u svg')){const hid='inset(-9px 100% -9px -9px)';n.style.clipPath=hid;M.inView(n.parentNode,()=>{M.animate(n,{clipPath:[hid,'inset(-9px -2% -9px -9px)']},{duration:.7,ease:[.22,1,.36,1],delay:n.closest('.hero')?.9:.35})},{amount:.8})}
+  for(const n of $$(late?'main>:not(.hero) .u svg':'.u svg')){const hid='inset(-9px 100% -9px -9px)';n.style.clipPath=hid;M.inView(n.parentNode,()=>{M.animate(n,{clipPath:[hid,'inset(-9px -2% -9px -9px)']},{duration:.7,ease:[.22,1,.36,1],delay:n.closest('.hero')?.9:.35})},{amount:.8})}
 
   // Number Ticker from Blank by Craftwork, https://craftwork.design/license#components. Adapted from Magic UI (MIT, (c) Magic UI)
   for(const n of $$('.tick')){const v=+n.textContent;n.style.minWidth=n.offsetWidth+'px';M.inView(n,()=>{M.animate(0,v,{duration:1.1,ease:[.22,1,.36,1],onUpdate:x=>n.textContent=Math.round(x),onComplete:()=>n.textContent=v})})}
