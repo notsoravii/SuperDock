@@ -36,7 +36,7 @@ First version as a Windows desktop app.
 - A Rust program behind the original design: tray icon, start with Windows, shortcuts in every app, one or more monitors, saved settings, crash reports, backup and recovery
 - An island that can be a notch, a floating panel or a circle, dragged anywhere and remembered
 - Real work behind every app that showed sample data in the prototype: text capture, PDF, zip, video, sound for each app, window layouts, network, displays, drives, storage, notifications and more
-- Docky, an optional assistant that works with a model you choose and asks before it acts
+- An optional assistant, taken out again in 1.2.0
 - Package library with checked `.sdpkg` files, and a documented format
 - Updates from a signed file, with a way back
 - Frosted Glass look, and Soft Depth in place of an earlier look
@@ -48,7 +48,7 @@ First version as a Windows desktop app.
 - Up to two more activities beside the closed notch, and popups that wait for each other
 - Keyboard control in Clips and the Tray, and a large look at any clip with Space
 - Words inside copied pictures can be searched
-- Selected text: change, translate or replace the text you selected in any app
+- Selected text: change or replace the text you selected in any app
 - Twelve more shortcuts, each with a combination that is ready to use
 - Saved window layouts
 - Events in plain words, such as "tomorrow 3pm call"

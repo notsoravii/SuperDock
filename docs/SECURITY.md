@@ -17,17 +17,11 @@
 
 ## Secrets
 
-The Docky key, the keys of MCP clients, licence keys and licence are encrypted by Windows for the current account (DPAPI) before they are stored. They are never written to the log and never returned to the page, except for a licence key the person asks to see. Copying one keeps it out of clipboard history, SuperDock's own and the one in Windows.
+The keys of MCP clients, licence keys and licence are encrypted by Windows for the current account (DPAPI) before they are stored. They are never written to the log and never returned to the page, except for a licence key the person asks to see. Copying one keeps it out of clipboard history, SuperDock's own and the one in Windows.
 
 The password manager encrypts its list with AES-256-GCM. The key is made from the PIN with PBKDF2-SHA-256, 600,000 rounds, and the result is encrypted again by Windows for the current account. The page gets names, and a password only when the person presses Show. After five wrong tries there is a wait of 30 seconds that doubles up to an hour. What remains: a program that runs as the same person can get past the Windows part and the wait, and then try PINs as fast as the PC allows, so a longer PIN with letters is safer. A program like that could also read the list while it is unlocked. A saved copy has only its own password to protect it, so that needs 12 letters or more.
 
 Clipboard history itself is **not** encrypted. It skips what other programs mark as private, card numbers and common key formats, and any app the person lists. It can be turned off in Settings.
-
-## Docky
-
-- Off until an address and model are entered. An unencrypted address on another computer is refused when a key is set.
-- Each action is shown with its details and waits for an answer. "Always allow" can be set for each action, except for running commands.
-- File contents that Docky reads are passed to the model as material, but a model can still be misled by them. That is why actions ask first.
 
 ## MCP clients
 
@@ -74,7 +68,7 @@ What remains:
 
 ## One connection that is not ours
 
-SuperDock opens no connection unless you use a feature that needs one, such as Docky with a service or app updates. The web view of Windows, which draws the page, does open one: when it starts, its main process connects to a Microsoft server (the certificate covers Outlook and Office addresses). It was seen on every start on the test PC.
+SuperDock opens no connection unless you use a feature that needs one, such as app updates. The web view of Windows, which draws the page, does open one: when it starts, its main process connects to a Microsoft server (the certificate covers Outlook and Office addresses). It was seen on every start on the test PC.
 
 - What it sends is encrypted and was not read. It comes from the web view's own code, most likely its account library, and not from the page
 - These did not stop it: a blocked proxy, blocked name lookups, and the web view's switches for background traffic, sign-in and account details

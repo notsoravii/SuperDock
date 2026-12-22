@@ -31,7 +31,7 @@ Every library function returns `Result`. Errors that reach a person are plain se
 | `app/api.rs`, `app/tools.rs` | Command table |
 | `app/watch.rs` | Clipboard, song, volume, battery, drives, notifications, devices, screen time |
 | `app/shell.rs` | Windows, tray, snapshots behind the glass, private file address |
-| `app/docky.rs`, `app/agents.rs`, `app/share.rs`, `app/upkeep.rs` | Assistant, agent hooks, sharing, cleanup and terminal |
+| `app/agents.rs`, `app/share.rs`, `app/upkeep.rs`, `app/vault.rs` | Agent hooks, sharing, cleanup and terminal, password manager |
 | `app/mcp/*.rs` | MCP server, its tools, the thread that keeps the index |
 
 ## Adding an app to the interface

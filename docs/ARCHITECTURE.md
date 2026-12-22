@@ -7,7 +7,7 @@ ui/ (page files, built into the program)
    call(name, args)  put(bytes)         "sd" events
             |                               ^
             v                               |
-app/      windows, tray, command table, watchers, sharing, agents, Docky, MCP server
+app/      windows, tray, command table, watchers, sharing, agents, MCP server
             |                    |
             v                    v
 crates/core                 crates/windows
@@ -44,7 +44,7 @@ Everything is in `%APPDATA%\app.superdock.desktop`:
 
 | File | Holds |
 |---|---|
-| `superdock.db` | Settings, lists, history, conversations, app index, packages, counted days |
+| `superdock.db` | Settings, lists, history, app index, packages, counted days |
 | `files.db` | The file index for MCP clients. It can be deleted, and is made again |
 | `superdock.backup` | The last full copy of the database |
 | `logs` | `superdock.log` and `crash.log`, limited in size |
@@ -75,6 +75,5 @@ There is no online server and no account. These reach outside the PC, only after
 
 | Part | When | Where to |
 |---|---|---|
-| Docky | An address and model are typed in | That address. It can be this PC |
 | App updates | "Check" is pressed | The package manager in Windows |
 | Sharing | "Share" is pressed | Listens on the local network until stopped |

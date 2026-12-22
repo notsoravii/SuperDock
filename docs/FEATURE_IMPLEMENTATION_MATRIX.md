@@ -51,7 +51,6 @@ Every app in SuperDock, where the work is done, and how far it was checked. All 
 | Licence keys | Work | store, DPAPI | Page test |  |
 | Meeting controls | Work | audio.rs, system.rs | Real reading in the app | Mutes the microphone for every app. Ending a call in another app has no general interface |
 | Notifications | Work | core notify | Real reading in the app | Reads and copies. Windows does not let other apps answer a notification |
-| Translate | Work | docky.rs | Page test | Needs a model connected in Docky |
 | Text tools | Work | page, saved in the store | Page test |  |
 | Developer tools | Work | page, saved in the store | Page test |  |
 | Coding agents | Work | agents.rs, core agents | Page test | No token counts, because each agent stores them privately |
@@ -105,7 +104,6 @@ Every app in SuperDock, where the work is done, and how far it was checked. All 
 | Habits | Extras | page, saved in the store | Page test |  |
 | Trips | Extras | page, saved in the store | Page test |  |
 | Live activities | Extras | page, saved in the store | Page test |  |
-| Docky | Work | docky.rs | Page test | Needs a model program or service chosen by you |
 | MCP server | Work | app/mcp, core access, index, projects | Real clients and an automatic test on the running app | See [MCP.md](MCP.md) |
 | Package library | Extras | core packages | Page test | Packages run as ordinary programs and are not sandboxed |
 | About SuperDock | Extras | core update, license, store | Page test | Updates need a build made with a release key |

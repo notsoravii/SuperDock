@@ -55,7 +55,7 @@ Open Global shortcuts, press the keys beside a name and then the new ones. Searc
 
 ## Selected text
 
-Select text in any app and press the shortcut for **Selected text**. You can change it, translate it, save it, or put it back in place. SuperDock presses Ctrl+C for you to read it, and then puts back the text or files you had copied. A copied picture does not come back, but it is still in Clips.
+Select text in any app and press the shortcut for **Selected text**. You can change it, save it, or put it back in place. SuperDock presses Ctrl+C for you to read it, and then puts back the text or files you had copied. A copied picture does not come back, but it is still in Clips.
 
 ## Move it
 
@@ -72,15 +72,6 @@ Drop files on the island to keep them in the Tray, or choose what to do with the
 ## AI tools on this PC
 
 Settings, then **Developer: MCP server**, lets tools such as Claude Code or Cursor search the folders you choose and use SuperDock. [MCP.md](MCP.md) explains it.
-
-## Docky
-
-Docky needs a model. Open **Docky**, then **Setup**, and enter an address that ends in `/v1`, a model name, and a key if the service needs one.
-
-- On this PC: start any model program that offers a chat completions address, then enter it, for example `http://127.0.0.1:8080/v1`. A small model needs about 4 GB of free memory and a good one 8 GB or more. SuperDock does not download models.
-- Elsewhere: use the https address of the service. What you ask is sent there.
-
-Docky asks before each action.
 
 ## Your data
 
@@ -99,7 +90,4 @@ start "superdock://progress?title=Export&percent=40"
 
 ## When something is wrong
 
-- **Glass looks plain:** transparency is off in Windows, or Effects is on Low power in **Appearance**.
-- **Text capture finds nothing:** add your language with its text recognition in Windows Settings, Time and language.
-- **Transcription is unavailable:** turn on speech for your language in the same place.
-- **A crash:** `logs\crash.log` in the data folder says what happened. It stays on your PC.
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

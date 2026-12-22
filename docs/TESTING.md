@@ -113,7 +113,7 @@ These need hardware, accounts or people that were not available:
 - Dragging the island by hand, and dragging files in from the file manager by hand
 - Song names and controls with a music player running, and changing the volume of single apps by ear
 - Copying the text of a notification as it arrives
-- Docky with a real model, and a real coding agent connected
+- A real coding agent connected
 - Wi-Fi sharing from a phone
 - Bluetooth battery levels
 - Windows 10, and PCs with an ARM processor

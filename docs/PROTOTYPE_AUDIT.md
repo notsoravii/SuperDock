@@ -120,7 +120,6 @@ Outside the app list, the following were missing: a window on the real desktop, 
 | Habits | Extras | Fully functional | Worked, but its data was kept only in the page |
 | Trips | Extras | Fully functional | Worked, but its data was kept only in the page |
 | Live activities | Extras | Fully functional | Worked, but its data was kept only in the page |
-| Docky | Work | Missing | Not in the prototype |
 | Package library | Extras | Missing | Not in the prototype |
 | About SuperDock | Extras | Missing | Not in the prototype |
 
