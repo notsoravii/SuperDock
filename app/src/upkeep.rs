@@ -138,6 +138,25 @@ fn clear(dir: &Path, older_than: u64) -> u64 {
     freed
 }
 
+/// Copies SuperDock made for itself, in `work` and `clips`. They go after a week, unless a saved list still names them.
+pub fn own_files() -> R<u64> {
+    let saved = serde_json::to_string(&host().store.all()?)?;
+    Ok(unused(&folder("work")?, &saved, 7 * 86_400) + unused(&folder("clips")?, &saved, 7 * 86_400))
+}
+fn unused(dir: &Path, saved: &str, older_than: u64) -> u64 {
+    let mut freed = 0;
+    for e in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+        let Ok(m) = e.metadata() else { continue };
+        let old = m.modified().ok().and_then(|t| t.elapsed().ok()).is_some_and(|t| t.as_secs() >= older_than);
+        // a name that cannot be written as text cannot be looked for, so that file stays
+        let named = e.file_name().to_str().is_none_or(|n| saved.contains(n));
+        if m.is_file() && old && !named && std::fs::remove_file(e.path()).is_ok() {
+            freed += m.len();
+        }
+    }
+    freed
+}
+
 /* ---------- app updates, through the package manager that comes with Windows ---------- */
 
 pub fn app_updates() -> R {
@@ -279,6 +298,20 @@ mod tests {
         assert_eq!(clear(&d, 0), 5);
         assert!(d.exists() && !d.join("a").exists());
         std::fs::remove_dir(d).unwrap();
+    }
+
+    #[test]
+    fn own_files_stay_while_a_list_names_them_or_they_are_new() {
+        let d = std::env::temp_dir().join(format!("sd-own-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        for n in ["1 kept.png", "2 gone.png", "3 \u{e9}t\u{e9}.png"] {
+            std::fs::write(d.join(n), "1234").unwrap();
+        }
+        let saved = json!({"x.tray": [{"path": d.join("1 kept.png")}, {"path": d.join("3 \u{e9}t\u{e9}.png")}]}).to_string();
+        assert_eq!(unused(&d, &saved, 3600), 0, "new files stay");
+        assert_eq!(unused(&d, &saved, 0), 4);
+        assert!(d.join("1 kept.png").exists() && d.join("3 \u{e9}t\u{e9}.png").exists() && !d.join("2 gone.png").exists());
+        std::fs::remove_dir_all(d).unwrap();
     }
 
     #[test]

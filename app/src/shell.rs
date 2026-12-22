@@ -11,6 +11,7 @@ use tauri::{Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
 /// The desktop behind the panel when it was last sent, as one number.
 static BEHIND: AtomicU64 = AtomicU64::new(0);
+static BEHIND_AT: Mutex<[u32; 2]> = Mutex::new([0; 2]);
 static SHAPE: Mutex<Vec<Rect>> = Mutex::new(Vec::new());
 /// True while the person wants SuperDock left out of screen sharing.
 pub static UNSEEN: AtomicBool = AtomicBool::new(false);
@@ -196,7 +197,7 @@ pub fn backdrop(a: &Args) -> R {
     let im = crate::tools::picture(got)?;
     // it is only ever shown blurred, so half the size is enough
     let im = im.thumbnail(im.width() / 2, im.height() / 2);
-    Ok(json!(h.serve_bytes(images::encode(&im, images::Format::Jpg, 85)?, "image/jpeg")))
+    Ok(json!(h.serve_next(&BEHIND_AT, images::encode(&im, images::Format::Jpg, 85)?, "image/jpeg")))
 }
 
 /// Pointer effects and big keys need a second window that never takes a click. It only exists while one of them is on.

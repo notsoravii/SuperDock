@@ -74,7 +74,8 @@ FV.drop=()=>{
     <div class="dgrid" style="--n:${dropCols()}">${dropFits().map(k=>`<button class="do" data-act="do" data-id="${k}">${i(ACT[k][1])}<span>${ACT[k][0]}</span></button>`).join('')}</div>`;
 };
 const setDrop=x=>{P.say='';N.made=null;const items=x.files||(x.path?[x]:null);S.drop=items?{items,n:items.length,kind:same(items.map(kindFor))}:{text:x.text,kind:x.type}};
-FA.do=k=>ACT[k][2]();
+// right after a drop the files are still being looked up, so a tool pressed then runs as soon as they are here
+FA.do=k=>{if(S.drop.pending)S.drop.want=k;else ACT[k][2]()};
 FA.actions=id=>{const x=[...S.tray,...S.clips].find(x=>x.id==id);if(x){setDrop(x);go('drop')}};
 FA.openPath=path=>ask('open',{path});FA.revealPath=path=>ask('reveal',{path});
 
@@ -97,8 +98,8 @@ function dragOutside(e,on){
   return true;
 }
 async function takeDrop(dt,key){
-  clearTimeout(dropT);P.say='';
+  clearTimeout(dropT);P.say='';const was=S.drop;
   if(dt.files.length){let items;try{items=(await intake(dt.files)).map(file)}catch(e){return note('warning',why(e))}S.tray=[...items,...S.tray];S.undo=null;setDrop({files:items})}
   else{const t=(dt.getData('text/uri-list').split(/\r?\n/).find(l=>l&&l[0]!=='#')||dt.getData('text/plain')).trim();if(!t)return go('closed');setDrop({text:t,type:textKind(t)})}
-  go('drop');if(key&&dropFits().includes(key))FA.do(key);
+  key??=was?.want;go('drop');if(key&&dropFits().includes(key))FA.do(key);
 }

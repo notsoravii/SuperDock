@@ -561,23 +561,25 @@ pub fn in_use() -> Vec<(&'static str, String)> {
     let mut out = Vec::new();
     for (kind, key) in [("camera", "webcam"), ("microphone", "microphone"), ("location", "location")] {
         let base = format!("Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\{key}");
-        let mut look = |path: String, name: String| {
-            let started = reg::long(reg::USER, &path, "LastUsedTimeStart").unwrap_or(0);
-            if started > 0 && reg::long(reg::USER, &path, "LastUsedTimeStop") == Some(0) {
-                out.push((kind, name));
-            }
+        let active = |path: &str| {
+            reg::long(reg::USER, path, "LastUsedTimeStart").unwrap_or(0) > 0
+                && reg::long(reg::USER, path, "LastUsedTimeStop") == Some(0)
         };
         for k in reg::keys(reg::USER, &base) {
             if k == "NonPackaged" {
+                // the list holds every program that ever asked, and a name is read from the program's file, so those come last
                 for p in reg::keys(reg::USER, &format!("{base}\\NonPackaged")) {
+                    if !active(&format!("{base}\\NonPackaged\\{p}")) {
+                        continue;
+                    }
                     let file = p.replace('#', "\\");
                     let name = crate::wins::file_text(&file, "FileDescription").filter(|t| !t.trim().is_empty());
                     let stem = std::path::Path::new(&file).file_stem().unwrap_or_default().to_string_lossy().into_owned();
-                    look(format!("{base}\\NonPackaged\\{p}"), name.unwrap_or(stem));
+                    out.push((kind, name.unwrap_or(stem)));
                 }
-            } else {
+            } else if active(&format!("{base}\\{k}")) {
                 let name = k.split('_').next().unwrap_or(&k).rsplit('.').next().unwrap_or(&k).to_string();
-                look(format!("{base}\\{k}"), name);
+                out.push((kind, name));
             }
         }
     }

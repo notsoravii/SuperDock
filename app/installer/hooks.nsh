@@ -5,6 +5,7 @@
     DeleteRegKey HKCU "Software\Classes\superdock"
     Delete "$DESKTOP\SuperDock.lnk"
     Delete "$INSTDIR\superdock.exe.old"
+    Delete "$INSTDIR\superdock.exe.bad"
     Delete "$INSTDIR\superdock.update-pending"
   ${EndIf}
 !macroend

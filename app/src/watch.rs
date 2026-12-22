@@ -19,6 +19,7 @@ static OURS: AtomicU32 = AtomicU32::new(0);
 static DIM: AtomicU32 = AtomicU32::new(0);
 static LAST_NOTE: AtomicI64 = AtomicI64::new(0);
 static PLAYING: Mutex<Option<(String, String)>> = Mutex::new(None);
+static COVER_AT: Mutex<[u32; 2]> = Mutex::new([0; 2]);
 static FOLDERS: Mutex<Vec<(PathBuf, drives::Watch)>> = Mutex::new(Vec::new());
 
 fn on(k: &str, usual: bool) -> bool {
@@ -306,7 +307,7 @@ pub fn playing() -> Value {
         _ => media::cover()
             .and_then(|b| {
                 let im = images::from_bytes(&b).ok()?.thumbnail(512, 512);
-                Some(host().serve_bytes(images::encode(&im, images::Format::Jpg, 88).ok()?, "image/jpeg"))
+                Some(host().serve_next(&COVER_AT, images::encode(&im, images::Format::Jpg, 88).ok()?, "image/jpeg"))
             })
             .unwrap_or_default(),
     };
@@ -409,6 +410,11 @@ fn slow() {
                 day = d;
                 if let Err(e) = h.store.backup().and_then(|_| h.store.clean(&system::day(400))) {
                     tracing::warn!(error = %e, "daily upkeep failed");
+                }
+                match crate::upkeep::own_files() {
+                    Ok(0) => {}
+                    Ok(bytes) => tracing::info!(bytes, "cleared temporary files nothing uses"),
+                    Err(e) => tracing::warn!(error = e.0, "temporary files not cleared"),
                 }
             }
         }

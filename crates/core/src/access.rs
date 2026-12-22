@@ -251,7 +251,7 @@ pub fn text(p: &Path, limit: u64) -> Result<Option<String>> {
             Ok(t) => t,
             Err(_) => return Ok(None),
         },
-        _ if m.len() <= limit => match plain(std::fs::read(p)?) {
+        _ if m.len() <= limit => match plain(p)? {
             Some(t) => t,
             None => return Ok(None),
         },
@@ -269,19 +269,27 @@ pub fn is_away(m: &std::fs::Metadata) -> bool {
     m.file_attributes() & (OFFLINE | ON_OPEN | ON_READ) != 0
 }
 
-fn plain(b: Vec<u8>) -> Option<String> {
+/// The whole file is read only when its start looks like text, because most files on a drive are pictures and programs.
+fn plain(p: &Path) -> Result<Option<String>> {
+    use std::io::Read;
+    let mut f = std::fs::File::open(p)?;
+    let mut b = Vec::new();
+    f.by_ref().take(8192).read_to_end(&mut b)?;
+    if b.contains(&0) && !b.starts_with(&[0xFF, 0xFE]) && !b.starts_with(&[0xFE, 0xFF]) {
+        return Ok(None);
+    }
+    f.read_to_end(&mut b)?;
     let wide = |b: &[u8], f: fn([u8; 2]) -> u16| {
         String::from_utf16_lossy(&b[2..].chunks_exact(2).map(|c| f([c[0], c[1]])).collect::<Vec<_>>())
     };
-    match b.as_slice() {
-        [0xFF, 0xFE, ..] => Some(wide(&b, u16::from_le_bytes)),
-        [0xFE, 0xFF, ..] => Some(wide(&b, u16::from_be_bytes)),
-        _ if b.iter().take(8192).any(|c| *c == 0) => None,
-        _ => Some(match String::from_utf8(b) {
+    Ok(Some(match b.as_slice() {
+        [0xFF, 0xFE, ..] => wide(&b, u16::from_le_bytes),
+        [0xFE, 0xFF, ..] => wide(&b, u16::from_be_bytes),
+        _ => match String::from_utf8(b) {
             Ok(t) => t.strip_prefix('\u{feff}').map(str::to_string).unwrap_or(t),
             Err(e) => String::from_utf8_lossy(e.as_bytes()).into_owned(),
-        }),
-    }
+        },
+    }))
 }
 
 /// The words of a document, a presentation or a workbook.

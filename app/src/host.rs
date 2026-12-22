@@ -2,7 +2,7 @@
 
 use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicU32, Ordering::*};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -39,7 +39,7 @@ pub struct Host {
     /// The window the person used last that is not ours.
     pub front: AtomicIsize,
     jobs: Mutex<HashMap<u64, Arc<AtomicBool>>>,
-    served: Mutex<HashMap<u32, Source>>,
+    served: Mutex<BTreeMap<u32, Source>>,
     next: AtomicU32,
     known: Mutex<HashSet<String>>,
 }
@@ -64,6 +64,18 @@ pub fn set(app: AppHandle, store: Store, data: PathBuf, main: isize) {
         next: AtomicU32::new(1),
         known: Mutex::new(known),
     });
+}
+
+fn address(id: u32) -> String {
+    format!("http://sd.localhost/{id}")
+}
+// shortcut: only the newest 600 addresses work, raise it if a page ever shows more pictures at once
+const SERVED: usize = 600;
+fn keep_newest<T>(all: &mut BTreeMap<u32, T>, id: u32, s: T) {
+    all.insert(id, s);
+    if all.len() > SERVED {
+        all.pop_first();
+    }
 }
 
 fn plain(p: &Path) -> String {
@@ -113,19 +125,25 @@ impl Host {
 
     /* ---------- showing files and pictures in the page ---------- */
 
-    fn serve(&self, s: Source) -> String {
+    fn serve(&self, s: Source) -> u32 {
         let id = self.next.fetch_add(1, Relaxed);
-        let mut all = locked(&self.served);
-        // shortcut: only the newest 600 addresses work, raise it if a page ever shows more pictures at once
-        all.retain(|k, _| id.wrapping_sub(*k) < 600);
-        all.insert(id, s);
-        format!("http://sd.localhost/{id}")
+        keep_newest(&mut locked(&self.served), id, s);
+        id
     }
     pub fn serve_file(&self, p: &Path) -> String {
-        self.serve(Source::File(p.into()))
+        address(self.serve(Source::File(p.into())))
     }
     pub fn serve_bytes(&self, b: Vec<u8>, mime: &'static str) -> String {
-        self.serve(Source::Bytes(Arc::new(b), mime))
+        address(self.serve(Source::Bytes(Arc::new(b), mime)))
+    }
+    /// For a picture that takes the place of an earlier one, such as the desktop behind the glass. `last` holds the two
+    /// newest, because the page may still be loading the one before.
+    pub fn serve_next(&self, last: &Mutex<[u32; 2]>, b: Vec<u8>, mime: &'static str) -> String {
+        let id = self.serve(Source::Bytes(Arc::new(b), mime));
+        let mut last = locked(last);
+        locked(&self.served).remove(&last[0]);
+        *last = [last[1], id];
+        address(id)
     }
 
     /* ---------- long work ---------- */
@@ -303,4 +321,25 @@ pub fn folder(name: &str) -> R<PathBuf> {
     let d = host().data.join(name);
     std::fs::create_dir_all(&d)?;
     Ok(d)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_oldest_picture_goes_first_and_a_replaced_one_makes_room() {
+        let mut all = BTreeMap::new();
+        for id in 1..=SERVED as u32 {
+            keep_newest(&mut all, id, ());
+        }
+        // a picture that is replaced again and again must not push out the ones that are still shown
+        for id in 0..5000 {
+            all.remove(&(SERVED as u32 + id));
+            keep_newest(&mut all, SERVED as u32 + id + 1, ());
+        }
+        assert!(all.contains_key(&1) && all.len() == SERVED);
+        keep_newest(&mut all, 9000, ());
+        assert!(!all.contains_key(&1) && all.len() == SERVED);
+    }
 }

@@ -76,7 +76,14 @@ fn main() {
     start_log(&data);
     let program = std::env::current_exe().unwrap_or_default();
     match update::recover(&program) {
-        Ok(true) => tracing::warn!("the last update did not start, so the version before it is back"),
+        Ok(true) => {
+            tracing::warn!("the last update did not start, so the version before it is back");
+            // this process is still the version that failed
+            match std::process::Command::new(&program).args([AFTER, &std::process::id().to_string()]).spawn() {
+                Ok(_) => return,
+                Err(e) => tracing::error!(error = %e, "the version before it could not be started"),
+            }
+        }
         Ok(false) => {}
         Err(e) => tracing::error!(error = %e, "update recovery failed"),
     }
