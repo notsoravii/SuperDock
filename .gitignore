@@ -5,7 +5,9 @@
 # A saved copy of another product's website. Only our own page in superdock/ belongs in this repository.
 /Web Page/webpage/*
 !/Web Page/webpage/superdock/
-/Web Page/webpage/superdock/download/
+# The page offers the current installer; older ones stay on this PC.
+/Web Page/webpage/superdock/download/*
+!/Web Page/webpage/superdock/download/SuperDock_1.2.0_x64-setup.exe
 
 *.log
 .env

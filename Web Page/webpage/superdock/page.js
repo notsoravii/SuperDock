@@ -129,6 +129,10 @@ function drift(c,paint){
   new ResizeObserver(size).observe(c);drift(c,paint);
 }
 
+/* ---------- the film ---------- */
+const reel=$('.reel video'),roll=$('.reel .btn');
+roll.hidden=false;roll.onclick=()=>{reel.play();reel.focus()};reel.onplay=()=>roll.hidden=true;reel.onended=()=>{reel.load();roll.hidden=false}; // load() brings the cover back
+
 /* ---------- motion ---------- */
 // Motion is the library that was called Framer Motion. Without it, or with less motion asked for, everything is simply there
 const M=!calm&&window.Motion, soft={type:'spring',stiffness:120,damping:20}, quick={type:'spring',stiffness:420,damping:26};
@@ -148,7 +152,7 @@ if(M){
   enter('.online',':scope>*',{y:[28,0]},.12);
   enter('.dawn',null,{y:[56,0],scale:[.95,1]});
   enter('.sec .head,.get .head',':scope>*',{y:[28,0]},.08);
-  enter('.scene,.pass .screen',null,{y:[56,0],scale:[.95,1]});
+  enter('.scene,.reel,.pass .screen',null,{y:[56,0],scale:[.95,1]});
   enter('.picks','.chip',{y:[20,0]},.05);
   enter('.pair .screen',null,{y:[56,0]});
   enter('.bento','.cell',{y:[48,0]},.1);

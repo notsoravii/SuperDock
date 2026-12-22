@@ -110,6 +110,14 @@ h1:has(.u),h2:has(.u){margin-bottom:12px}
 .screen{background:var(--day,var(--wall));border-radius:20px;overflow:hidden;display:flex;justify-content:center;padding:0 28px 56px}
 .screen .isl{flex:none;max-width:100%}
 
+/* The film. Nothing of it loads before the visitor asks */
+.film .head{margin-inline:auto;text-align:center}
+.reel{position:relative;margin-top:40px}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#3a3a3a}
+.reel video:fullscreen{border-radius:0}
+.reel .btn{position:absolute;left:50%;top:44%;translate:-50% -50%;gap:10px}
+.reel .btn[hidden]{display:none}
+
 .files .scene{margin-top:40px}
 
 /* Scenes: small stages drawn at one size and scaled to fit. page.js plays them while they can be seen */
@@ -384,7 +392,7 @@ body:has(.toast.on) .mini{transform:translate(-50%,-110%)}
   .screen,.pair .screen{overflow-x:auto;justify-content:flex-start;padding:0 20px 32px;margin-inline:-20px;border-radius:0}
   .screen .isl{max-width:none;width:560px}
   /* a phone shows only the lock and the number pad of this picture */
-  .scene{margin-inline:-20px;border-radius:0}
+  .scene,.reel{margin-inline:-20px;border-radius:0}.reel video{border-radius:0}
   .files .scene{--sw:400!important;--sh:510!important}
   .show .scene{--sw:760!important} /* closer, so the screen can be read */
   .pass .screen .isl{width:350px;height:290px;margin-inline:auto}.pass .isl img{width:560px;max-width:none;margin:-60px 0 0 -105px;clip-path:inset(60px 105px 0 round 0 0 28px 28px)}
